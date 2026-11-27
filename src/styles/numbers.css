@@ -1,0 +1,643 @@
+/* ==========================================
+   NUMEROLOGIC — NUMBERS PAGE (/numbers)
+   Strict 3-Color Palette: Forest Emerald, Warm Ivory, Antique Gold
+   ========================================== */
+
+@layer components {
+  /* ---------- Page Hero ---------- */
+  .numbers-hero {
+    background-color: var(--surface-dark);
+    padding: 8.5rem 3rem 3.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .numbers-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      ellipse at 80% 25%,
+      color-mix(in oklab, var(--accent-primary) 9%, transparent) 0%,
+      transparent 60%
+    );
+    pointer-events: none;
+  }
+
+  .numbers-hero__inner {
+    max-width: var(--max-width);
+    margin-inline: auto;
+    position: relative;
+    z-index: 2;
+  }
+
+  .numbers-hero__label {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--accent-primary);
+    margin-block-end: 1.25rem;
+  }
+
+  .numbers-hero__heading {
+    font-size: clamp(2.3rem, 4.5vw, 3.6rem);
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--ink-on-dark);
+    max-width: 780px;
+    margin-block-end: 1.25rem;
+  }
+
+  .numbers-hero__heading em {
+    color: var(--accent-primary);
+  }
+
+  .numbers-hero__sub {
+    font-size: 0.96rem;
+    color: var(--ink-on-dark-muted);
+    max-width: 640px;
+    line-height: 1.7;
+    margin-block-end: 0.85rem;
+  }
+
+  .numbers-hero__intro {
+    font-size: 0.84rem;
+    color: var(--ink-on-dark-subtle);
+    letter-spacing: 0.04em;
+  }
+
+  /* ---------- Interactive Stage: Non-Sticky Number Bar + Compact Spotlight ---------- */
+  .numbers-interactive-stage {
+    background-color: var(--surface-light);
+    padding-block: 1.5rem 2.75rem;
+  }
+
+  .numbers-bar-band {
+    position: relative;
+    padding: 0 3rem 0.5rem;
+    border-block-end: 1px solid var(--border-subtle);
+  }
+
+  .numbers-bar-band__inner {
+    max-width: var(--max-width);
+    margin-inline: auto;
+  }
+
+  .numbers-bar-band .number-bar {
+    padding-block-start: 0.15rem;
+  }
+
+  .numbers-bar-band .number-bar__row {
+    padding: 0.35rem 0 1.15rem;
+  }
+
+  /* ---------- Dynamic Spotlight Panel (Fits in One Screen with NumberBar) ---------- */
+  .number-spotlight-band {
+    padding: 1.5rem 3rem 0;
+  }
+
+  .number-spotlight-band__inner {
+    max-width: var(--max-width);
+    margin-inline: auto;
+  }
+
+  @keyframes spotlight-fade {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .number-spotlight {
+    position: relative;
+    background-color: var(--surface-card);
+    border: 1px solid var(--border-subtle);
+    border-block-start: 3px solid var(--accent-primary);
+    border-radius: var(--radius-card);
+    padding: 1.65rem 2.25rem 1.35rem;
+    box-shadow: var(--shadow-elevated);
+    overflow: hidden;
+    /* Fixed desktop frame height so switching numbers never shifts layout */
+    display: grid;
+    grid-template-rows: auto 1fr auto auto;
+    height: 460px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .number-spotlight {
+      animation: spotlight-fade 360ms var(--ease-calm) both;
+    }
+  }
+
+  .number-spotlight__watermark {
+    position: absolute;
+    inset-block-start: -0.9rem;
+    inset-inline-end: 1.25rem;
+    font-size: clamp(5.5rem, 11vw, 9.5rem);
+    font-style: italic;
+    line-height: 1;
+    color: color-mix(in oklab, var(--accent-primary) 10%, transparent);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .number-spotlight__header {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-block-end: 1.25rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .number-spotlight__badge {
+    width: 58px;
+    height: 58px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    border: 1.5px solid var(--accent-primary);
+    background-color: var(--surface-dark);
+    color: var(--accent-bright);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.75rem;
+    position: relative;
+  }
+
+  .number-spotlight__badge::before {
+    content: '';
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--accent-primary);
+    inset-block-start: 3px;
+    inset-inline-end: 8px;
+  }
+
+  .number-spotlight__kicker {
+    font-size: 0.66rem;
+    letter-spacing: 0.2em;
+    font-weight: 700;
+    color: var(--accent-ink-light);
+    margin-block-end: 0.25rem;
+  }
+
+  .number-spotlight__title {
+    font-size: clamp(1.45rem, 2.4vw, 2rem);
+    font-weight: 400;
+    font-style: italic;
+    color: var(--ink-primary);
+    line-height: 1.18;
+  }
+
+  .number-spotlight__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    margin-block-end: 1rem;
+    position: relative;
+    z-index: 2;
+    align-items: stretch;
+    min-height: 0;
+  }
+
+  .trait-panel {
+    padding: 1rem 1.3rem;
+    border-radius: var(--radius-card);
+    background-color: var(--surface-light);
+    border: 1px solid var(--border-subtle);
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .trait-panel--positive {
+    border-inline-start: 3px solid var(--ink-primary);
+  }
+
+  .trait-panel--challenging {
+    border-inline-start: 3px solid var(--accent-ink-light);
+  }
+
+  .trait-panel__heading {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--ink-primary);
+    margin-block-end: 0.55rem;
+  }
+
+  .trait-panel--challenging .trait-panel__heading {
+    color: var(--accent-ink-light);
+  }
+
+  .trait-panel__symbol {
+    font-size: 0.8rem;
+  }
+
+  .trait-panel__body {
+    font-size: 0.86rem;
+    line-height: 1.62;
+    color: var(--ink-secondary);
+  }
+
+  .number-spotlight__growth {
+    background-color: var(--surface-tint-soft);
+    border-inline-start: 3px solid var(--accent-primary);
+    padding: 0.85rem 1.2rem;
+    margin-block-end: 1.15rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .number-spotlight__growth-label {
+    display: block;
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    font-weight: 700;
+    color: var(--accent-ink-light);
+    margin-block-end: 0.2rem;
+  }
+
+  .number-spotlight__growth-text {
+    font-size: 0.9rem;
+    font-style: italic;
+    color: var(--ink-primary);
+    line-height: 1.5;
+  }
+
+  /* ---------- Spotlight Prev / Next Buttons with Hover Pill-Box Animation ---------- */
+  .number-spotlight__nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block-start: 1rem;
+    border-block-start: 1px solid var(--border-subtle);
+  }
+
+  .spotlight-nav-btn {
+    position: relative;
+    gap: 0.55rem;
+    padding: 0.45rem 0.95rem;
+    margin-inline: -0.95rem;
+    border-radius: 999px;
+    isolation: isolate;
+    transition: color 220ms var(--ease-out);
+  }
+
+  /* Invisible pill box at rest — smoothly scales & fades in on hover/focus */
+  .spotlight-nav-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    background-color: color-mix(in oklab, var(--accent-primary) 14%, transparent);
+    border: 1px solid var(--border-accent);
+    opacity: 0;
+    transform: scale(0.88);
+    transition: opacity 220ms var(--ease-out), transform 260ms var(--ease-out);
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .spotlight-nav-btn__arrow {
+    display: inline-block;
+    transition: transform 240ms var(--ease-out);
+  }
+
+  .spotlight-nav-btn:hover::before,
+  .spotlight-nav-btn:focus-visible::before {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .spotlight-nav-btn--prev:hover .spotlight-nav-btn__arrow,
+  .spotlight-nav-btn--prev:focus-visible .spotlight-nav-btn__arrow {
+    transform: translateX(-4px);
+  }
+
+  .spotlight-nav-btn--next:hover .spotlight-nav-btn__arrow,
+  .spotlight-nav-btn--next:focus-visible .spotlight-nav-btn__arrow {
+    transform: translateX(4px);
+  }
+
+  /* ---------- Sequential Scrollable Directory ---------- */
+  .numbers-directory {
+    background-color: var(--surface-tint);
+    padding: 5.5rem 3rem;
+  }
+
+  .numbers-directory__inner {
+    max-width: var(--max-width);
+    margin-inline: auto;
+  }
+
+  .numbers-directory__header {
+    margin-block-end: 3rem;
+  }
+
+  .numbers-directory__label {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    font-weight: 700;
+    color: var(--accent-ink-light);
+    margin-block-end: 0.75rem;
+  }
+
+  .numbers-directory__heading {
+    font-size: clamp(2rem, 3.8vw, 3rem);
+    font-weight: 400;
+    color: var(--ink-primary);
+  }
+
+  .numbers-directory__list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+
+  .number-card {
+    background-color: var(--surface-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    padding: 2.25rem 2.5rem;
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .number-card__rail {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.15rem;
+  }
+
+  .number-card__circle {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    border: 1px solid var(--border-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .number-card__circle::before {
+    content: '';
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: var(--accent-primary);
+    inset-block-start: 4px;
+    inset-inline-end: 9px;
+  }
+
+  .number-card__digit {
+    font-size: 1.9rem;
+    color: var(--ink-primary);
+  }
+
+  .number-card__kicker {
+    display: block;
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    font-weight: 700;
+    color: var(--accent-ink-light);
+    margin-block-end: 0.35rem;
+  }
+
+  .number-card__title {
+    font-size: 1.35rem;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--ink-primary);
+    line-height: 1.3;
+  }
+
+  .number-card__columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.75rem;
+    margin-block-end: 1.25rem;
+  }
+
+  .number-card__subhead {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin: 0 0 0.6rem;
+    color: var(--ink-primary);
+  }
+
+  .number-card__col--challenging .number-card__subhead {
+    color: var(--accent-ink-light);
+  }
+
+  .number-card__col p {
+    font-size: 0.9rem;
+    line-height: 1.75;
+    color: var(--ink-secondary);
+  }
+
+  .number-card__tip {
+    font-size: 0.88rem;
+    color: var(--ink-primary);
+    background-color: var(--surface-tint-soft);
+    border-inline-start: 2px solid var(--accent-primary);
+    padding: 0.85rem 1.15rem;
+    line-height: 1.65;
+  }
+
+  /* ---------- Closing CTA ---------- */
+  .numbers-cta {
+    background-color: var(--surface-dark);
+    padding: 5.5rem 3rem;
+    text-align: center;
+  }
+
+  .numbers-cta__inner {
+    max-width: 720px;
+    margin-inline: auto;
+  }
+
+  .numbers-cta__kicker {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--accent-primary);
+    margin-block-end: 1.25rem;
+  }
+
+  .numbers-cta__heading {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 400;
+    color: var(--ink-on-dark);
+    margin-block-end: 1.25rem;
+  }
+
+  .numbers-cta__heading em {
+    color: var(--accent-primary);
+  }
+
+  .numbers-cta__desc {
+    color: var(--ink-on-dark-muted);
+    line-height: 1.75;
+    margin-block-end: 2.25rem;
+  }
+
+  .numbers-cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .numbers-cta__secondary {
+    font-size: 0.78rem;
+    letter-spacing: 0.16em;
+    font-weight: 700;
+    color: var(--ink-on-dark);
+    padding-block-end: 4px;
+    border-block-end: 1px solid var(--accent-primary);
+  }
+
+  .numbers-cta__secondary:hover {
+    color: var(--accent-bright);
+  }
+}
+
+@layer utilities {
+  @media (max-width: 1024px) {
+    .number-spotlight {
+      height: auto;
+    }
+
+    .number-spotlight__grid,
+    .number-card,
+    .number-card__columns {
+      grid-template-columns: 1fr;
+    }
+
+    .number-card__rail {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .numbers-hero {
+      padding: calc(6rem + env(safe-area-inset-top)) 1.25rem 2.25rem;
+    }
+
+    .numbers-hero__heading {
+      font-size: 2rem;
+      margin-block-end: 1rem;
+    }
+
+    .numbers-interactive-stage {
+      padding-block: 1rem 2rem;
+    }
+
+    .numbers-bar-band {
+      padding: 0 0.75rem 0.35rem;
+    }
+
+    .number-spotlight-band {
+      padding: 1rem 1rem 0;
+    }
+
+    .numbers-directory,
+    .numbers-cta {
+      padding: 3.25rem 1.25rem;
+    }
+
+    .number-spotlight {
+      padding: 1.4rem 1.2rem 1.15rem;
+    }
+
+    .number-spotlight__watermark {
+      font-size: 4.5rem;
+      inset-block-start: -0.4rem;
+      inset-inline-end: 0.75rem;
+    }
+
+    .number-spotlight__header {
+      flex-direction: row;
+      align-items: center;
+      gap: 0.9rem;
+      margin-block-end: 1rem;
+    }
+
+    .number-spotlight__badge {
+      width: 48px;
+      height: 48px;
+      font-size: 1.45rem;
+    }
+
+    .number-spotlight__title {
+      font-size: 1.35rem;
+    }
+
+    .trait-panel {
+      padding: 0.95rem 1.05rem;
+    }
+
+    .spotlight-nav-btn {
+      margin-inline: 0;
+      padding: 0.45rem 0.75rem;
+      min-height: 44px;
+    }
+
+    .number-card {
+      padding: 1.5rem 1.25rem;
+      gap: 1.25rem;
+    }
+
+    .number-card__circle {
+      width: 56px;
+      height: 56px;
+      flex-shrink: 0;
+    }
+
+    .number-card__digit {
+      font-size: 1.5rem;
+    }
+
+    .number-card__title {
+      font-size: 1.18rem;
+    }
+
+    .numbers-cta__actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .numbers-cta__actions .cta-section__btn {
+      text-align: center;
+      min-height: 48px;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .number-spotlight,
+    .number-card,
+    .trait-panel,
+    .spotlight-nav-btn:hover::before {
+      border: 1px solid CanvasText;
+    }
+  }
+}

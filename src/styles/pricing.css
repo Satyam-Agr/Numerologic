@@ -1,0 +1,838 @@
+/* ==========================================
+   NUMEROLOGIC — PRICING PAGE (/pricing)
+   Strict 3-Color Palette: Forest Emerald, Warm Ivory, Antique Gold
+   ========================================== */
+
+@layer components {
+  /* ---------- Pricing Hero ---------- */
+  .pricing-hero {
+    background-color: var(--surface-dark);
+    padding: 9.5rem 3rem 4.25rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pricing-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      ellipse at 82% 28%,
+      color-mix(in oklab, var(--accent-primary) 9%, transparent) 0%,
+      transparent 58%
+    );
+    pointer-events: none;
+  }
+
+  .pricing-hero__inner {
+    max-width: var(--max-width);
+    margin-inline: auto;
+    position: relative;
+    z-index: 2;
+  }
+
+  .pricing-hero__label {
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    color: var(--accent-primary);
+    margin-block-end: 1.5rem;
+  }
+
+  .pricing-hero__heading {
+    font-size: clamp(2.5rem, 5vw, 4.1rem);
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--ink-on-dark);
+    max-width: 780px;
+    margin-block-end: 1.4rem;
+  }
+
+  .pricing-hero__heading em {
+    color: var(--accent-primary);
+  }
+
+  .pricing-hero__sub {
+    font-size: 1rem;
+    color: var(--ink-on-dark-muted);
+    max-width: 660px;
+    line-height: 1.8;
+    margin-block-end: 2.75rem;
+  }
+
+  .pricing-hero__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem 2rem;
+    padding-block-start: 1.75rem;
+    border-block-start: 1px solid var(--border-on-dark);
+  }
+
+  /* ---------- Currency Toggle ---------- */
+  .currency-toggle {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    padding: 0.3rem;
+    background-color: var(--surface-dark-elevated);
+    border: 1px solid var(--border-on-dark);
+    border-radius: 999px;
+  }
+
+  .currency-toggle__btn {
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    padding: 0.48rem 1.05rem;
+    min-height: 38px;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--ink-on-dark-muted);
+    cursor: pointer;
+    transition: background-color var(--transition-fast), color var(--transition-fast),
+      border-color var(--transition-fast);
+  }
+
+  .currency-toggle__btn:hover {
+    color: var(--ink-on-dark);
+  }
+
+  .currency-toggle__btn.is-active {
+    background-color: var(--accent-primary);
+    color: var(--surface-dark);
+  }
+
+  .pricing-hero__anchors {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.74rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-on-dark-subtle);
+  }
+
+  .pricing-hero__jump {
+    color: var(--ink-on-dark-muted);
+    padding-block-end: 3px;
+    border-block-end: 1px solid transparent;
+  }
+
+  .pricing-hero__jump:hover {
+    color: var(--accent-bright);
+    border-block-end-color: var(--accent-primary);
+  }
+
+  /* ---------- Shared Section Headers ---------- */
+  .pricing-section__label {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    font-weight: 700;
+    color: var(--accent-ink-light);
+    margin-block-end: 0.85rem;
+  }
+
+  .pricing-section__heading {
+    font-size: clamp(2.1rem, 4vw, 3.2rem);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--ink-primary);
+  }
+
+  /* ---------- Consultation Fee Schedule ---------- */
+  .pricing-catalog {
+    background-color: var(--surface-light);
+    padding: 6rem 3rem;
+    scroll-margin-top: 5rem;
+  }
+
+  .pricing-catalog__inner {
+    max-width: var(--max-width);
+    margin-inline: auto;
+  }
+
+  .pricing-catalog__header {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 3.5rem;
+    align-items: end;
+    margin-block-end: 4rem;
+  }
+
+  .pricing-catalog__note {
+    font-size: 0.94rem;
+    line-height: 1.8;
+    color: var(--ink-secondary);
+    max-width: 460px;
+  }
+
+  .pricing-skeleton-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .pricing-skeleton-card {
+    height: 260px;
+    border-radius: var(--radius-card);
+    border: 1px solid var(--border-subtle);
+    background-color: var(--surface-tint-soft);
+  }
+
+  .pricing-empty {
+    background-color: var(--surface-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    padding: 3rem 2rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    color: var(--ink-secondary);
+  }
+
+  .pricing-categories {
+    display: flex;
+    flex-direction: column;
+    gap: 4.5rem;
+  }
+
+  .pricing-category__header {
+    display: flex;
+    align-items: baseline;
+    gap: 1.25rem;
+    padding-block-end: 1.25rem;
+    margin-block-end: 2rem;
+    border-block-end: 1px solid var(--border-subtle);
+  }
+
+  .pricing-category__num {
+    font-size: 2rem;
+    font-style: italic;
+    color: color-mix(in oklab, var(--accent-ink-light) 55%, transparent);
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .pricing-category__title {
+    font-size: clamp(1.45rem, 2.6vw, 2rem);
+    font-weight: 400;
+    color: var(--ink-primary);
+    margin-block-end: 0.3rem;
+  }
+
+  .pricing-category__sub {
+    font-size: 0.9rem;
+    color: var(--ink-secondary);
+  }
+
+  /* ---------- Pricing Cards (Container-Query Aware + Subgrid Alignment) ---------- */
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .pricing-card {
+    container-type: inline-size;
+    background-color: var(--surface-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    padding: 2rem;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 1.5rem;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast),
+      transform var(--transition-fast);
+  }
+
+  .pricing-card--featured {
+    border-block-start: 3px solid var(--accent-primary);
+  }
+
+  .pricing-card:hover {
+    border-color: var(--accent-primary);
+    box-shadow: var(--shadow-elevated);
+    transform: translateY(-3px);
+  }
+
+  .pricing-card__code {
+    display: block;
+    font-size: 0.64rem;
+    letter-spacing: 0.18em;
+    font-weight: 700;
+    color: var(--accent-ink-light);
+    margin-block-end: 0.45rem;
+  }
+
+  .pricing-card__title {
+    font-size: 1.35rem;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--ink-primary);
+    line-height: 1.25;
+    margin: 0;
+  }
+
+  .pricing-card__content {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .pricing-card__price-group {
+    padding-block: 0.95rem;
+    border-block: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .pricing-card__price-primary {
+    font-size: clamp(1.5rem, 2.5vw, 1.9rem);
+    font-weight: 700;
+    color: var(--ink-primary);
+    line-height: 1.15;
+  }
+
+  .pricing-card__price-secondary {
+    font-size: 0.82rem;
+    color: var(--accent-ink-light);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  .pricing-card__desc {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: var(--ink-secondary);
+  }
+
+  .pricing-card__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem 1.25rem;
+    padding-block-start: 0.5rem;
+  }
+
+  .pricing-card__cta {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    font-weight: 700;
+    color: var(--ink-primary);
+    padding-block-end: 4px;
+    border-block-end: 2px solid var(--accent-primary);
+  }
+
+  .pricing-card__cta:hover {
+    color: var(--accent-ink-light);
+  }
+
+  .pricing-card__discipline {
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    font-style: italic;
+  }
+
+  .pricing-card__discipline:hover {
+    color: var(--ink-primary);
+  }
+
+  @container (width < 290px) {
+    .pricing-card__footer {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  /* ---------- Mother & Child NGO Pledge Band ---------- */
+  .pricing-pledge {
+    background-color: var(--surface-dark);
+    color: var(--ink-on-dark);
+    padding: 6rem 3rem;
+    scroll-margin-top: 5rem;
+  }
+
+  .pricing-pledge__inner {
+    max-width: var(--max-width);
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .pricing-pledge__label {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--accent-primary);
+    margin-block-end: 1.25rem;
+  }
+
+  .pricing-pledge__heading {
+    font-size: clamp(2rem, 3.8vw, 3rem);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--ink-on-dark);
+    margin-block-end: 1.75rem;
+  }
+
+  .pricing-pledge__heading em {
+    color: var(--accent-primary);
+  }
+
+  .pricing-pledge__quote {
+    padding: 1.35rem 1.5rem;
+    background-color: var(--surface-dark-elevated);
+    border-inline-start: 3px solid var(--accent-primary);
+    border-radius: 0 var(--radius-card) var(--radius-card) 0;
+    font-size: 0.88rem;
+    line-height: 1.75;
+    letter-spacing: 0.04em;
+    color: var(--accent-bright);
+  }
+
+  .pricing-pledge__body {
+    padding-block-start: 0.5rem;
+  }
+
+  .pricing-pledge__org {
+    font-size: 0.76rem;
+    letter-spacing: 0.16em;
+    font-weight: 700;
+    color: var(--accent-primary);
+    margin-block-end: 1rem;
+  }
+
+  .pricing-pledge__desc {
+    font-size: 0.94rem;
+    line-height: 1.85;
+    color: var(--ink-on-dark-muted);
+    margin-block-end: 2rem;
+  }
+
+  .pricing-pledge__link {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.76rem;
+    letter-spacing: 0.16em;
+    font-weight: 700;
+    color: var(--ink-on-dark);
+    padding-block-end: 5px;
+    border-block-end: 2px solid var(--accent-primary);
+  }
+
+  .pricing-pledge__link:hover {
+    color: var(--accent-bright);
+  }
+
+  /* ---------- Bank Accounts Accordion + Responsive Tables ---------- */
+  .pricing-payments {
+    background-color: var(--surface-tint);
+    padding: 6rem 3rem;
+    scroll-margin-top: 5rem;
+  }
+
+  .pricing-payments__inner {
+    max-width: var(--max-width);
+    margin-inline: auto;
+  }
+
+  .pricing-payments__header {
+    max-width: 760px;
+    margin-block-end: 3rem;
+  }
+
+  .pricing-payments__instructions {
+    margin-block-start: 1.25rem;
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: var(--ink-secondary);
+  }
+
+  .bank-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .bank-disclosure {
+    background-color: var(--surface-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+  }
+
+  .bank-disclosure__summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 1.35rem 1.75rem;
+    background-color: var(--surface-card);
+    color: var(--ink-primary);
+    font-weight: 700;
+    transition: background-color var(--transition-fast);
+  }
+
+  .bank-disclosure__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .bank-disclosure__summary::before {
+    content: '▸';
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 1.25em;
+    block-size: 1.25em;
+    flex-shrink: 0;
+    color: var(--accent-ink-light);
+    font-size: 1rem;
+    transform: rotate(0deg);
+  }
+
+  .bank-disclosure[open] > .bank-disclosure__summary::before {
+    transform: rotate(90deg);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .bank-disclosure__summary::before {
+      transition: transform 200ms var(--ease-out);
+    }
+  }
+
+  .bank-disclosure__summary:hover {
+    background-color: var(--surface-tint-soft);
+  }
+
+  .bank-disclosure__title {
+    font-size: 0.88rem;
+    letter-spacing: 0.1em;
+    flex: 1;
+  }
+
+  .bank-disclosure__count {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-ink-light);
+    white-space: nowrap;
+  }
+
+  .bank-disclosure::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+  }
+
+  .bank-disclosure:not([open])::details-content {
+    block-size: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .bank-disclosure::details-content {
+      transition: block-size, content-visibility, display;
+      transition-duration: 0.28s;
+      transition-timing-function: ease-in-out;
+      transition-behavior: allow-discrete;
+    }
+  }
+
+  .bank-disclosure__body {
+    border-block-start: 1px solid var(--border-subtle);
+  }
+
+  .bank-table-wrap {
+    overflow: auto;
+    max-inline-size: 100%;
+    container-type: inline-size;
+  }
+
+  .bank-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.88rem;
+    --label-type: 'Account Type';
+    --label-account: 'Account Number';
+    --label-branch: 'Branch / SWIFT';
+  }
+
+  .bank-table thead {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+  }
+
+  .bank-table th,
+  .bank-table td {
+    padding: 1rem 1.35rem;
+    text-align: start;
+    border-block-end: 1px solid var(--border-subtle);
+    vertical-align: top;
+  }
+
+  .bank-table thead th {
+    font-size: 0.66rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent-ink-light);
+    background-color: var(--surface-tint-soft);
+  }
+
+  .bank-table tbody th {
+    font-weight: 700;
+    color: var(--ink-primary);
+    background-color: var(--surface-card);
+    white-space: nowrap;
+  }
+
+  .bank-table tbody tr:last-child :where(th, td) {
+    border-block-end: 0;
+  }
+
+  .bank-account-cell {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  .bank-account-num {
+    font-family: ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', monospace;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--ink-primary);
+  }
+
+  .bank-copy-btn {
+    background-color: var(--surface-tint-soft);
+    border: 1px solid var(--border-subtle);
+    border-radius: 999px;
+    padding: 0.22rem 0.7rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--ink-primary);
+    cursor: pointer;
+    transition: border-color var(--transition-fast), background-color var(--transition-fast),
+      color var(--transition-fast);
+  }
+
+  .bank-copy-btn:hover {
+    border-color: var(--accent-primary);
+    background-color: var(--surface-dark);
+    color: var(--accent-bright);
+  }
+
+  .bank-branch-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    font-size: 0.82rem;
+    color: var(--ink-secondary);
+  }
+
+  .bank-branch-info strong {
+    color: var(--ink-primary);
+  }
+
+  .bank-branch-addr {
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+  }
+
+  .bank-branch-muted {
+    font-size: 0.82rem;
+    font-style: italic;
+    color: var(--ink-muted);
+  }
+
+  @container (width < 600px) {
+    .bank-table,
+    .bank-table thead,
+    .bank-table tbody,
+    .bank-table tr,
+    .bank-table th,
+    .bank-table td {
+      display: block;
+    }
+
+    .bank-table thead {
+      display: none;
+    }
+
+    .bank-table tbody tr {
+      border-block-end: 1px solid var(--border-subtle);
+      padding-block: 0.75rem;
+    }
+
+    .bank-table tbody tr:last-child {
+      border-block-end: 0;
+    }
+
+    .bank-table tbody th,
+    .bank-table tbody td {
+      border-block-end: 0;
+      padding: 0.45rem 1.25rem;
+    }
+
+    .bank-table tbody th {
+      font-size: 0.96rem;
+      color: var(--ink-primary);
+      padding-block-end: 0.35rem;
+    }
+
+    .bank-table tbody td:nth-child(2)::before {
+      content: var(--label-type) ': ';
+      font-weight: 700;
+      color: var(--accent-ink-light);
+    }
+
+    .bank-table tbody td:nth-child(3)::before {
+      content: var(--label-account) ': ';
+      font-weight: 700;
+      color: var(--accent-ink-light);
+      display: block;
+      margin-block-end: 0.25rem;
+    }
+
+    .bank-table tbody td:nth-child(4)::before {
+      content: var(--label-branch) ': ';
+      font-weight: 700;
+      color: var(--accent-ink-light);
+      display: block;
+      margin-block-end: 0.2rem;
+    }
+  }
+
+  /* ---------- Closing CTA ---------- */
+  .pricing-cta {
+    background-color: var(--surface-dark);
+    padding: 5.5rem 3rem;
+    text-align: center;
+  }
+
+  .pricing-cta__inner {
+    max-width: 720px;
+    margin-inline: auto;
+  }
+
+  .pricing-cta__kicker {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--accent-primary);
+    margin-block-end: 1.25rem;
+  }
+
+  .pricing-cta__heading {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 400;
+    color: var(--ink-on-dark);
+    margin-block-end: 1.25rem;
+  }
+
+  .pricing-cta__heading em {
+    color: var(--accent-primary);
+  }
+
+  .pricing-cta__desc {
+    color: var(--ink-on-dark-muted);
+    line-height: 1.75;
+    margin-block-end: 2.25rem;
+  }
+
+  .pricing-cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .pricing-cta__secondary {
+    font-size: 0.78rem;
+    letter-spacing: 0.16em;
+    font-weight: 700;
+    color: var(--ink-on-dark);
+    padding-block-end: 4px;
+    border-block-end: 1px solid var(--accent-primary);
+  }
+
+  .pricing-cta__secondary:hover {
+    color: var(--accent-bright);
+  }
+}
+
+@layer utilities {
+  @media (max-width: 1024px) {
+    .pricing-catalog__header,
+    .pricing-pledge__inner {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .pricing-grid,
+    .pricing-skeleton-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 768px) {
+    .pricing-hero {
+      padding: calc(6.5rem + env(safe-area-inset-top)) 1.25rem 3rem;
+    }
+
+    .pricing-catalog,
+    .pricing-pledge,
+    .pricing-payments,
+    .pricing-cta {
+      padding: 3.75rem 1.25rem;
+    }
+
+    .pricing-grid,
+    .pricing-skeleton-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .pricing-card {
+      padding: 1.5rem 1.35rem;
+    }
+
+    .bank-disclosure__summary {
+      padding: 1.15rem 1.2rem;
+      flex-wrap: wrap;
+    }
+
+    .pricing-cta__actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .pricing-cta__actions .cta-section__btn {
+      text-align: center;
+      min-height: 48px;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .pricing-card,
+    .bank-disclosure,
+    .currency-toggle__btn.is-active {
+      border: 1px solid CanvasText;
+    }
+  }
+}

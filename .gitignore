@@ -1,0 +1,28 @@
+# Legacy archive and structured content data (excluded per repository policy)
+content/
+
+# Python virtual environment & archive
+.venv/
+.venv.zip
+__pycache__/
+*.py[cod]
+
+# Node / Build artifacts
+node_modules/
+dist/
+build/
+
+# Local environment overrides (e.g., VITE_CMS_API_BASE_URL)
+.env
+.env.local
+.env.*.local
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log
+*.swp
+*.tmp

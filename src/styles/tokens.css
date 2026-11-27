@@ -1,0 +1,80 @@
+/* ==========================================
+   NUMEROLOGIC — DESIGN TOKENS
+   3-Color Design System (80/20 Rule):
+     1. Forest Emerald (~40%) — Primary dark foundation & ink on light
+     2. Warm Ivory     (~40%) — Secondary light canvas & ink on dark
+     3. Antique Gold   (~20%) — Brand accent, CTAs, italics & borders
+   ========================================== */
+
+@layer reset, tokens, base, components, utilities;
+
+@layer tokens {
+  :root {
+    /* --- Tier 1: Color 1 — Forest Emerald (~40% visual weight) --- */
+    --emerald-950: #0a1f14;
+    --emerald-900: #0f2b1c;
+    --emerald-800: #163b28;
+    --emerald-700: #1b4332;
+    --emerald-600: #2d5542;
+    --emerald-500: #425c4e;
+    --emerald-400: #577163;
+    --emerald-200: #c5d4cb;
+    --emerald-100: #dce6df;
+    --emerald-50: #eaf0ec;
+
+    /* --- Tier 1: Color 2 — Warm Ivory (~40% visual weight) --- */
+    --ivory-50: #fcfaf6;
+    --ivory-100: #f3eee4;
+    --ivory-200: #e5ddd0;
+    --ivory-300: #cbc1b0;
+    --ivory-400: #a89f8f;
+
+    /* --- Tier 1: Color 3 — Antique Gold (~20% visual weight) --- */
+    --gold-300: #e2c572;
+    --gold-400: #d4b65c;
+    --gold-500: #c9a84c;
+    --gold-600: #805f14;
+    --gold-700: #664a0d;
+
+    /* --- Tier 2: Semantic Surfaces --- */
+    --surface-dark: var(--emerald-900);
+    --surface-dark-elevated: var(--emerald-800);
+    --surface-light: var(--ivory-100);
+    --surface-tint: var(--emerald-100);
+    --surface-tint-soft: var(--emerald-50);
+    --surface-card: var(--ivory-50);
+
+    /* --- Tier 2: Semantic Ink (WCAG AA Verified) --- */
+    --ink-primary: var(--emerald-700);
+    --ink-secondary: var(--emerald-500);
+    --ink-muted: var(--emerald-400);
+    --ink-on-dark: var(--ivory-50);
+    --ink-on-dark-muted: var(--ivory-300);
+    --ink-on-dark-subtle: var(--ivory-400);
+
+    /* --- Tier 2: Semantic Accents & States --- */
+    --accent-primary: var(--gold-500);
+    --accent-hover: var(--gold-400);
+    --accent-bright: var(--gold-300);
+    --accent-ink-light: var(--gold-600);
+    --accent-alert-light: var(--gold-700);
+    --accent-alert-dark: var(--gold-300);
+
+    /* --- Tier 2: Semantic Borders & Shadows --- */
+    --border-subtle: var(--emerald-200);
+    --border-strong: color-mix(in oklab, var(--emerald-700) 35%, transparent);
+    --border-on-dark: color-mix(in oklab, var(--ivory-100) 20%, transparent);
+    --border-accent: color-mix(in oklab, var(--gold-500) 50%, transparent);
+    --shadow-elevated: 0 18px 42px color-mix(in oklab, var(--emerald-950) 14%, transparent);
+    --shadow-nav: 0 2px 24px color-mix(in oklab, var(--emerald-950) 35%, transparent);
+
+    /* --- Typography & Layout --- */
+    --font-serif: 'Lucida Fax', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+    --max-width: 1320px;
+    --radius-card: 8px;
+    --ease-out: cubic-bezier(0.25, 1, 0.5, 1);
+    --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+    --transition-fast: 220ms var(--ease-out);
+    --transition-calm: 360ms var(--ease-calm);
+  }
+}

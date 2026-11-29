@@ -1,5 +1,5 @@
 import type { PageMetaOptions } from '@/hooks/usePageMeta';
-import type { ModalKey, ServiceSlug } from '@/types';
+import type { ServiceSlug } from '@/types';
 
 /**
  * Optional Formspree / backend webhook URL.
@@ -22,7 +22,6 @@ export const TIME_SLOTS = [
 export const BOOKING_SERVICES = [
   'Indian (Chaldean) Numerology',
   'Western (Pythagorean) Numerology',
-  'Graphology / Handwriting Analysis',
   'Vaastu Shastra',
   'Baby / Child Names',
   'Allied Consultation',
@@ -35,7 +34,6 @@ export interface HomeServiceCard {
   title: string;
   tagline: string;
   summary: string;
-  featured: boolean;
 }
 
 export const HOME_SERVICES: readonly HomeServiceCard[] = [
@@ -47,7 +45,6 @@ export const HOME_SERVICES: readonly HomeServiceCard[] = [
     tagline: 'Compound Vibrations & Name Correction',
     summary:
       'Decode single-digit outer traits and double-digit inner karmic influences through the ancient Chaldean system paired with auspicious timing guidance.',
-    featured: true,
   },
   {
     slug: 'western-numerology',
@@ -57,65 +54,31 @@ export const HOME_SERVICES: readonly HomeServiceCard[] = [
     tagline: 'Sacred Geometry & Master Numbers 11 & 22',
     summary:
       'Uncover your character blueprint, innate talents, and life cycles through the classic Greek Pythagorean alphabet-to-number method.',
-    featured: true,
-  },
-  {
-    slug: 'graphology',
-    indexLabel: '03',
-    digit: '3',
-    title: 'Graphology / Handwriting Analysis',
-    tagline: 'Signature Correction & Graphotherapy',
-    summary:
-      'Analyze handwriting strokes, zones, slant, pressure, and spacing for character profiling, recruitment insight, and positive habit reinforcement.',
-    featured: false,
   },
   {
     slug: 'vaastu-shastra',
-    indexLabel: '04',
-    digit: '4',
+    indexLabel: '03',
+    digit: '3',
     title: 'Vaastu Shastra',
     tagline: 'Balancing the Five Elements (Paanchbhootas)',
     summary:
       'Align architecture, layout, and directional energy flows with Earth, Water, Air, Fire, and Space for homes, offices, and factories.',
-    featured: false,
   },
   {
     slug: 'baby-names',
-    indexLabel: '05',
-    digit: '5',
+    indexLabel: '04',
+    digit: '4',
     title: 'Baby / Child Names',
     tagline: 'Numerology & 12-Rashi Guidance',
     summary:
       'Give your newborn a timeless gift—a meaningful name balanced in sound, Rashi starting syllables, and favorable numerological vibrations.',
-    featured: false,
   },
 ];
 
-export interface ModalEntry {
-  title: string;
-  paragraphs?: string[];
-  bullets?: string[];
-}
-
-export const MODAL_CONTENT: Record<ModalKey, ModalEntry> = {
-  privacy: {
-    title: 'Privacy',
-    paragraphs: [
-      'Details you submit through the booking and newsletter forms are used only to arrange your reading and to send occasional notes. They are not sold or shared with third parties.',
-    ],
-  },
-  terms: {
-    title: 'Terms',
-    paragraphs: [
-      'Readings are offered for reflection and personal insight, not as a substitute for medical, legal or financial advice. Please contact us to reschedule at least 24 hours in advance.',
-    ],
-  },
-};
-
 export const HOME_SEO: PageMetaOptions = {
-  title: 'NUMEROLOGIC — Numerology, Graphology, Vaastu & Baby Names by Abhhey Kripallani',
+  title: 'NUMEROLOGIC — Numerology, Vaastu & Baby Names by Abhhey Kripallani',
   description:
-    'NUMEROLOGIC by Dr. Abhaey A Kripalani (Abhhey Kripallani) in Kolkata, India. Authentic Indian (Chaldean) & Western (Pythagorean) Numerology, Graphology, Vaastu Shastra, and Baby Naming consultations since 1999.',
+    'NUMEROLOGIC by Dr. Abhaey A Kripalani (Abhhey Kripallani) in Kolkata, India. Authentic Indian (Chaldean) & Western (Pythagorean) Numerology, Vaastu Shastra, and Baby Naming consultations since 1999.',
   canonicalPath: '/',
   ogType: 'website',
   keywords: [
@@ -124,7 +87,6 @@ export const HOME_SEO: PageMetaOptions = {
     'Dr. Abhaey A Kripalani',
     'Indian Chaldean Numerology',
     'Western Pythagorean Numerology',
-    'Graphology Consultation',
     'Vaastu Shastra Consultant Kolkata',
     'Baby Names Numerology',
   ],
@@ -134,6 +96,6 @@ export const HOME_SEO: PageMetaOptions = {
     name: 'NUMEROLOGIC by Abhhey Kripallani',
     url: 'https://www.numerologic.co.in/',
     description:
-      'Ancient wisdom for modern living. Indian (Chaldean) & Western (Pythagorean) Numerology, Graphology, Vaastu Shastra, and Baby Naming consultations.',
+      'Ancient wisdom for modern living. Indian (Chaldean) & Western (Pythagorean) Numerology, Vaastu Shastra, and Baby Naming consultations.',
   },
 };

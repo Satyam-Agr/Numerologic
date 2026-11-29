@@ -1,10 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
+import { BrandMark } from '@/components/ui/BrandMark';
 import { ROUTES } from '@/router/routes';
-
-function getScrollBehavior(): ScrollBehavior {
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
-}
+import { scrollElementIntoView, scrollToTop } from '@/utils/dom';
 
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -56,19 +54,12 @@ export function Navbar() {
 
   const handleSamePageTop = (isCurrent: boolean) => {
     closeMenu();
-    if (isCurrent) {
-      window.scrollTo({ top: 0, behavior: getScrollBehavior() });
-    }
+    if (isCurrent) scrollToTop();
   };
 
   const handleHomeSection = (sectionId: string) => {
     closeMenu();
-    if (isHome) {
-      document.getElementById(sectionId)?.scrollIntoView({
-        behavior: getScrollBehavior(),
-        block: 'start',
-      });
-    }
+    if (isHome) scrollElementIntoView(sectionId);
   };
 
   return (
@@ -80,19 +71,7 @@ export function Navbar() {
           className="navbar__logo"
           onClick={() => handleSamePageTop(isHome)}
         >
-          <div className="logo-badge-small">
-            <img
-              className="logo-image-small"
-              src="/numerologic-logo.jpeg"
-              alt="Numerologic by Abhhey Kripallani"
-              width={40}
-              height={40}
-            />
-          </div>
-          <div className="navbar__logo-text">
-            <span className="navbar__brand">NUMEROLOGIC</span>
-            <span className="navbar__sub">BY ABHHEY KRIPALLANI</span>
-          </div>
+          <BrandMark />
         </Link>
 
         <nav
@@ -175,7 +154,7 @@ export function Navbar() {
             className="navbar__cta"
             onClick={() => handleHomeSection('booking')}
           >
-            BOOK A READING
+            BOOK A CONSULTATION
           </Link>
         </nav>
 

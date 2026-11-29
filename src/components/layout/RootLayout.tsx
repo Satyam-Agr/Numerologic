@@ -1,41 +1,30 @@
 import { useEffect, useRef } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
+import { useScrollReveal } from '@/hooks/useScrollReveal';
+import { scrollElementIntoView, scrollToTop } from '@/utils/dom';
 import { Footer } from './Footer';
 import { Navbar } from './Navbar';
 import { Preloader } from './Preloader';
-import { Modal } from '@/components/ui/Modal';
-import { useScrollReveal } from '@/hooks/useScrollReveal';
-
-const REVEAL_SELECTOR =
-  '.scroll-reveal, .home-reveal, .service-reveal, .pricing-reveal, .testimonial-reveal';
 
 export function RootLayout() {
   const { pathname, hash } = useLocation();
   const prevPathnameRef = useRef<string>(pathname);
   const mainRef = useRef<HTMLElement>(null);
 
-  useScrollReveal(REVEAL_SELECTOR, true, pathname);
+  useScrollReveal('.scroll-reveal', true, pathname);
 
   useEffect(() => {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const behavior: ScrollBehavior = prefersReduced ? 'auto' : 'smooth';
     const isRouteChange = prevPathnameRef.current !== pathname;
     prevPathnameRef.current = pathname;
 
     if (hash) {
       const rafId = window.requestAnimationFrame(() => {
-        const target = document.getElementById(hash.slice(1));
-        if (target) {
-          target.scrollIntoView({ behavior, block: 'start' });
-        }
+        scrollElementIntoView(hash.slice(1));
       });
       return () => window.cancelAnimationFrame(rafId);
     }
 
-    window.scrollTo({
-      top: 0,
-      behavior: isRouteChange ? 'auto' : behavior,
-    });
+    scrollToTop(isRouteChange);
 
     if (isRouteChange) {
       mainRef.current?.focus({ preventScroll: true });
@@ -55,7 +44,6 @@ export function RootLayout() {
         </div>
       </main>
       <Footer />
-      <Modal />
     </>
   );
 }

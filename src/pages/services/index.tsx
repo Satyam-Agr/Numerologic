@@ -1,81 +1,86 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import type { CSSProperties } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { PageHero } from '@/components/ui/PageHero';
 import { ScrollProgress } from '@/components/ui/ScrollProgress';
 import {
   ALLIED_CONSULTATIONS,
   CHALDEAN_CHART,
   CHAPTER_IDS,
   CHAPTER_NAV,
-  GRAPHOLOGY_FEATURES,
   PAANCHBHOOTAS,
   PYTHAGOREAN_CHART,
   RAHUKAAL_TABLE,
+  SERVICE_HIGHLIGHTS,
   SERVICES_SEO,
 } from '@/data/servicesData';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { useActiveSection } from '@/hooks/useScrollReveal';
 import { ROUTES } from '@/router/routes';
-import { RashiExplorer } from './services/RashiExplorer';
-import { ServiceChapter } from './services/ServiceChapter';
-import '@/styles/services.css';
+import type { ServiceSlug } from '@/types';
+import { scrollElementIntoView } from '@/utils/dom';
+import { RashiExplorer } from './RashiExplorer';
+import { ServiceChapter } from './ServiceChapter';
+import { ServiceHighlight } from './ServiceHighlight';
+import './services.css';
+
+function isServiceSlug(value: string | undefined): value is ServiceSlug {
+  return SERVICE_HIGHLIGHTS.some((item) => item.slug === value);
+}
 
 export function ServicesPage() {
   usePageMeta(SERVICES_SEO);
 
   const { slug } = useParams();
   const activeChapter = useActiveSection(CHAPTER_IDS);
+  const [selectedHighlight, setSelectedHighlight] = useState<ServiceSlug>(() =>
+    isServiceSlug(slug) ? slug : 'indian-numerology'
+  );
 
   useEffect(() => {
-    if (!slug) return;
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const target = document.getElementById(slug);
-    if (target) {
-      window.requestAnimationFrame(() => {
-        target.scrollIntoView({
-          behavior: prefersReduced ? 'auto' : 'smooth',
-          block: 'start',
-        });
-      });
+    if (isServiceSlug(slug)) {
+      setSelectedHighlight(slug);
     }
+    if (!slug) return;
+    window.requestAnimationFrame(() => scrollElementIntoView(slug));
   }, [slug]);
 
   return (
     <div className="services-page">
       <ScrollProgress />
 
-      <section className="services-hero">
-        <div className="services-hero__inner">
-          <p className="services-hero__label scroll-reveal" style={{ '--reveal-delay': '40ms' } as CSSProperties}>
-            SPECIALIZED CONSULTANCIES
-          </p>
-          <h1 className="services-hero__heading scroll-reveal" style={{ '--reveal-delay': '110ms' } as CSSProperties}>
+      <PageHero
+        kicker="SPECIALIZED CONSULTANCIES"
+        title={
+          <>
             Ancient wisdom, <em>practical modern guidance.</em>
-          </h1>
-          <p className="services-hero__sub scroll-reveal" style={{ '--reveal-delay': '180ms' } as CSSProperties}>
-            Whether you are choosing a child&rsquo;s name, launching a business, refining
-            a signature, or balancing a home and workplace, glide down through our five
-            core disciplines and allied consultations.
-          </p>
+          </>
+        }
+        subtitle="Whether you are choosing a child’s name, launching a business, or balancing a home and workplace, glide down through our four core disciplines and allied consultations."
+        glowOrigin="bottom-left"
+      >
+        <nav
+          className="services-jump scroll-reveal"
+          style={{ '--reveal-delay': '240ms' } as CSSProperties}
+          aria-label="Jump to service chapter"
+        >
+          {CHAPTER_NAV.map((item) => (
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              className={`services-jump__link${activeChapter === item.id ? ' is-active' : ''}`}
+            >
+              <span className="services-jump__num">{item.num}</span>
+              <span>{item.short}</span>
+            </a>
+          ))}
+        </nav>
+      </PageHero>
 
-          <nav
-            className="services-jump scroll-reveal"
-            style={{ '--reveal-delay': '240ms' } as CSSProperties}
-            aria-label="Jump to service chapter"
-          >
-            {CHAPTER_NAV.map((item) => (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
-                className={`services-jump__link${activeChapter === item.id ? ' is-active' : ''}`}
-              >
-                <span className="services-jump__num">{item.num}</span>
-                <span>{item.short}</span>
-              </a>
-            ))}
-          </nav>
-        </div>
-      </section>
+      <ServiceHighlight
+        selectedSlug={selectedHighlight}
+        onSelect={setSelectedHighlight}
+      />
 
       <ServiceChapter
         id="indian-numerology"
@@ -90,7 +95,7 @@ export function ServicesPage() {
         bookingValue="Indian (Chaldean) Numerology"
         theme="light"
       >
-        <div className="service-block service-reveal">
+        <div className="service-block scroll-reveal">
           <h3 className="service-block__heading">
             A Practical Bridge Between Name, Birth Date &amp; Destiny
           </h3>
@@ -108,7 +113,7 @@ export function ServicesPage() {
           </p>
         </div>
 
-        <div className="service-block service-reveal">
+        <div className="service-block scroll-reveal">
           <h3 className="service-block__heading">Chaldean Alphabet Vibration Chart (1–8)</h3>
           <div className="vibration-grid">
             {CHALDEAN_CHART.map((entry) => (
@@ -124,7 +129,7 @@ export function ServicesPage() {
           </p>
         </div>
 
-        <div className="service-block service-reveal">
+        <div className="service-block scroll-reveal">
           <h3 className="service-block__heading">
             Weekly Inauspicious Windows: Rahukaal &amp; Ketukaal
           </h3>
@@ -166,9 +171,9 @@ export function ServicesPage() {
           'Understanding Master Numbers 11 & 22',
         ]}
         bookingValue="Western (Pythagorean) Numerology"
-        theme="dark"
+        theme="tint-soft"
       >
-        <div className="service-block service-reveal">
+        <div className="service-block scroll-reveal">
           <h3 className="service-block__heading">The Heritage of Pythagoras</h3>
           <p>
             Attributed to the 6th-century BCE Greek mathematician and philosopher
@@ -178,7 +183,7 @@ export function ServicesPage() {
           </p>
         </div>
 
-        <div className="service-block service-reveal">
+        <div className="service-block scroll-reveal">
           <h3 className="service-block__heading">Master Numbers 11 &amp; 22</h3>
           <div className="master-grid">
             <div className="master-card">
@@ -201,9 +206,9 @@ export function ServicesPage() {
           </div>
         </div>
 
-        <div className="service-block service-reveal">
+        <div className="service-block scroll-reveal">
           <h3 className="service-block__heading">Pythagorean A–Z Conversion Table</h3>
-          <div className="vibration-grid vibration-grid--dark">
+          <div className="vibration-grid vibration-grid--three">
             {PYTHAGOREAN_CHART.map((entry) => (
               <div key={entry.num} className="vibration-cell">
                 <span className="vibration-cell__num">{entry.num}</span>
@@ -221,62 +226,8 @@ export function ServicesPage() {
       </ServiceChapter>
 
       <ServiceChapter
-        id="graphology"
-        indexLabel="03"
-        title="Graphology / Handwriting Analysis"
-        tagline="Character profiling, signature correction & Graphotherapy."
-        bestFor={[
-          'Signature analysis & alignment',
-          'Corporate recruitment & team building',
-          'Personal growth & career counseling',
-        ]}
-        bookingValue="Graphology / Handwriting Analysis"
-        theme="tint"
-      >
-        <div className="service-block service-reveal">
-          <h3 className="service-block__heading">
-            Why Handwriting Reveals What Words Conceal
-          </h3>
-          <p>
-            Neural impulses traveling from the brain through the hand shape a script as
-            individual as a fingerprint. Drawing on a 3,000-year lineage from ancient
-            China to 1870s France (Abbé Michon), professional graphology never judges a
-            person by one isolated stroke—instead, it weighs how roughly 300 indicators
-            interact across flow, spacing, pressure, and zones.
-          </p>
-          <p>
-            Through <strong>Graphotherapy</strong>, mindful adjustments to specific
-            signature and writing strokes help reinforce clarity, confidence, and
-            constructive self-discipline.
-          </p>
-        </div>
-
-        <div className="service-block service-reveal">
-          <h3 className="service-block__heading">Eight Foundational Handwriting Features</h3>
-          <div className="feature-grid">
-            {GRAPHOLOGY_FEATURES.map((feature) => (
-              <div key={feature.name} className="feature-card">
-                <h4>{feature.name}</h4>
-                <p>{feature.summary}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="service-block service-reveal">
-          <h3 className="service-block__heading">Preparing Your Sample</h3>
-          <ol className="prep-steps">
-            <li>Use a plain, unlined A4 sheet of white paper.</li>
-            <li>Write naturally with a ballpoint or rollerball pen (avoid pencils).</li>
-            <li>Write 10–15 spontaneous lines in your everyday script rather than copying text.</li>
-            <li>Sign naturally at the bottom as you do on personal or official documents.</li>
-          </ol>
-        </div>
-      </ServiceChapter>
-
-      <ServiceChapter
         id="vaastu-shastra"
-        indexLabel="04"
+        indexLabel="03"
         title="Vaastu Shastra"
         tagline="Balancing the Paanchbhootas for homes, offices & factories."
         bestFor={[
@@ -287,7 +238,7 @@ export function ServicesPage() {
         bookingValue="Vaastu Shastra"
         theme="light"
       >
-        <div className="service-block service-reveal">
+        <div className="service-block scroll-reveal">
           <h3 className="service-block__heading">
             The Ancient Indian Science of Harmonious Architecture
           </h3>
@@ -300,7 +251,7 @@ export function ServicesPage() {
           </p>
         </div>
 
-        <div className="service-block service-reveal">
+        <div className="service-block scroll-reveal">
           <h3 className="service-block__heading">The Five Elements (Paanchbhootas)</h3>
           <div className="elements-list">
             {PAANCHBHOOTAS.map((element) => (
@@ -319,7 +270,7 @@ export function ServicesPage() {
           </div>
         </div>
 
-        <div className="service-block service-reveal">
+        <div className="service-block scroll-reveal">
           <h3 className="service-block__heading">Directional Principles &amp; Consultancy Scope</h3>
           <div className="feature-grid">
             <div className="feature-card">
@@ -356,7 +307,7 @@ export function ServicesPage() {
 
       <ServiceChapter
         id="baby-names"
-        indexLabel="05"
+        indexLabel="04"
         title="Baby / Child Names"
         tagline="Harmonious, meaningful naming guided by Numerology & Rashi."
         bestFor={[
@@ -367,7 +318,7 @@ export function ServicesPage() {
         bookingValue="Baby / Child Names"
         theme="tint-soft"
       >
-        <div className="service-block service-reveal">
+        <div className="service-block scroll-reveal">
           <h3 className="service-block__heading">
             Because &ldquo;A Name Is Forever&rdquo;
           </h3>
@@ -381,7 +332,7 @@ export function ServicesPage() {
           </p>
         </div>
 
-        <div className="service-block service-reveal">
+        <div className="service-block scroll-reveal">
           <h3 className="service-block__heading">12-Rashi Naming &amp; Syllable Guide</h3>
           <p className="service-block__intro">
             Select a Rashi below to inspect its planetary lord, auspicious starting
@@ -397,19 +348,19 @@ export function ServicesPage() {
         aria-labelledby="allied-heading"
       >
         <div className="allied-section__inner">
-          <div className="allied-section__header service-reveal">
-            <p className="allied-section__label">EXTENDED PORTFOLIO · 06</p>
+          <div className="allied-section__header scroll-reveal">
+            <p className="allied-section__label">EXTENDED PORTFOLIO · 05</p>
             <h2 className="allied-section__heading" id="allied-heading">
               Additional allied <em>consultations.</em>
             </h2>
             <p className="allied-section__sub">
-              Alongside our five flagship disciplines, Dr. Abhaey A Kripalani offers a
+              Alongside our four flagship disciplines, Dr. Abhaey A Kripalani offers a
               comprehensive range of complementary consultations tailored to your
               questions.
             </p>
           </div>
 
-          <ol className="allied-ledger service-reveal">
+          <ol className="allied-ledger scroll-reveal">
             {ALLIED_CONSULTATIONS.map((item, idx) => (
               <li key={item} className="allied-ledger__item">
                 <span className="allied-ledger__num">
@@ -420,7 +371,7 @@ export function ServicesPage() {
             ))}
           </ol>
 
-          <div className="allied-section__cta service-reveal">
+          <div className="allied-section__cta scroll-reveal">
             <p>Not sure which discipline fits your situation best?</p>
             <div className="allied-section__actions">
               <Link
@@ -435,7 +386,7 @@ export function ServicesPage() {
                 viewTransition
                 className="cta-section__btn"
               >
-                REQUEST A CONSULTATION &nbsp;<span aria-hidden="true">&rarr;</span>
+                BOOK A CONSULTATION &nbsp;<span aria-hidden="true">&rarr;</span>
               </Link>
             </div>
           </div>

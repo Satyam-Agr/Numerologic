@@ -7,7 +7,7 @@
 - **Brand:** NUMEROLOGIC (`www.numerologic.co.in`)
 - **Founder:** Dr. Abhaey A Kripalani alias Abhhey Kripallani
 - **Birth Name / Change:** Changed name from Ajay Kripalani to Abhey Kripallani in early 1999 upon founding NUMEROLOGIC
-- **Titles:** Numerologist, Palmist, Vaastu and Graphology Consultant
+- **Titles:** Numerologist, Palmist and Vaastu Consultant *(Graphology retired from business roster per user instruction on 2026-11-29)*
 - **Taglines:**
   - `ABHHEY KRIPALLANI : Come, Question your Faith`
   - `"The World is based on the power of Numbers"`

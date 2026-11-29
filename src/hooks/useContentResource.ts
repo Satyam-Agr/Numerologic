@@ -54,21 +54,24 @@ function useContentResource<T extends { source: 'api' | 'seed' }>(
   }, [fetcher, hasRemoteApi, version]);
 
   return {
-    data,
+    data: hasRemoteApi ? data : initialData,
     loading,
     error,
-    source: data.source,
+    source: hasRemoteApi ? data.source : initialData.source,
     refresh,
   };
 }
 
-const INITIAL_PRICING = normalizePricingCatalog(PRICING_SEED_DATA, 'seed');
-const INITIAL_TESTIMONIALS = normalizeTestimonialsCatalog(TESTIMONIALS_SEED_DATA, 'seed');
-
 export function usePricingCatalog(): ContentResourceState<PricingCatalogData> {
-  return useContentResource(INITIAL_PRICING, fetchPricingCatalog);
+  return useContentResource(
+    normalizePricingCatalog(PRICING_SEED_DATA, 'seed'),
+    fetchPricingCatalog
+  );
 }
 
 export function useTestimonialsCatalog(): ContentResourceState<TestimonialsCatalogData> {
-  return useContentResource(INITIAL_TESTIMONIALS, fetchTestimonialsCatalog);
+  return useContentResource(
+    normalizeTestimonialsCatalog(TESTIMONIALS_SEED_DATA, 'seed'),
+    fetchTestimonialsCatalog
+  );
 }

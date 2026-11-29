@@ -1,0 +1,220 @@
+/* ==========================================
+   NUMEROLOGIC — 12-RASHI EXPLORER WIDGET
+   ========================================== */
+
+@layer components {
+  .rashi-explorer {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .rashi-explorer__pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-block-end: 1.5rem;
+  }
+
+  .rashi-pill {
+    background-color: var(--surface-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 999px;
+    padding: 0.45rem 0.95rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    transition: background-color var(--transition-fast), border-color var(--transition-fast),
+      color var(--transition-fast);
+  }
+
+  .rashi-pill__name {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  .rashi-pill__zodiac {
+    font-size: 0.7rem;
+    color: var(--ink-muted);
+  }
+
+  .rashi-pill:hover {
+    border-color: var(--accent-primary);
+  }
+
+  .rashi-pill.is-active {
+    background-color: var(--surface-dark);
+    border-color: var(--accent-primary);
+  }
+
+  .rashi-pill.is-active .rashi-pill__name {
+    color: var(--accent-bright);
+  }
+
+  .rashi-pill.is-active .rashi-pill__zodiac {
+    color: var(--ink-on-dark-muted);
+  }
+
+  @keyframes rashi-panel-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .rashi-card {
+    background-color: var(--surface-card);
+    border: 1px solid var(--border-subtle);
+    border-block-start: 3px solid var(--accent-primary);
+    border-radius: var(--radius-card);
+    padding: 2rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .rashi-card {
+      animation: rashi-panel-in 320ms var(--ease-calm) both;
+    }
+  }
+
+  .rashi-card__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1.5rem;
+    margin-block-end: 1.5rem;
+    padding-block-end: 1.25rem;
+    border-block-end: 1px solid var(--border-subtle);
+  }
+
+  .rashi-card__meta {
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    color: var(--accent-ink-light);
+    font-weight: 700;
+    margin-block-end: 0.4rem;
+  }
+
+  .rashi-card__title {
+    font-size: 1.55rem;
+    font-weight: 400;
+    color: var(--ink-primary);
+    margin: 0;
+  }
+
+  .rashi-card__compat {
+    text-align: end;
+  }
+
+  .rashi-card__compat p {
+    font-size: 0.86rem;
+    color: var(--ink-primary);
+    font-weight: 700;
+  }
+
+  .rashi-card__label {
+    display: block;
+    font-size: 0.64rem;
+    letter-spacing: 0.18em;
+    font-weight: 700;
+    color: var(--ink-muted);
+    margin-block-end: 0.55rem;
+  }
+
+  .rashi-card__syllables {
+    margin-block-end: 1.5rem;
+  }
+
+  .syllable-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .syllable-chip {
+    background-color: var(--surface-tint-soft);
+    border: 1px solid var(--border-subtle);
+    border-radius: 4px;
+    padding: 0.25rem 0.6rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  .rashi-card__grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .rashi-card__list {
+    margin: 0;
+    padding-inline-start: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-size: 0.86rem;
+    color: var(--ink-secondary);
+    line-height: 1.65;
+  }
+
+  .rashi-card__careers {
+    font-size: 0.86rem;
+    line-height: 1.75;
+    color: var(--ink-secondary);
+  }
+}
+
+@layer utilities {
+  @media (max-width: 768px) {
+    .rashi-card__grid {
+      grid-template-columns: 1fr;
+    }
+
+    /* Horizontal swipeable 12-Rashi selector on mobile */
+    .rashi-explorer__pills {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      scroll-snap-type: x proximity;
+      padding-block-end: 0.35rem;
+      margin-block-end: 1.15rem;
+    }
+
+    .rashi-explorer__pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .rashi-pill {
+      flex-shrink: 0;
+      scroll-snap-align: start;
+      min-height: 44px;
+      align-items: center;
+    }
+
+    .rashi-card {
+      padding: 1.35rem 1.15rem;
+    }
+
+    .rashi-card__head {
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .rashi-card__compat {
+      text-align: start;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .rashi-pill,
+    .rashi-card {
+      border: 1px solid CanvasText;
+    }
+  }
+}

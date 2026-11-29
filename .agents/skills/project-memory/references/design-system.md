@@ -1,11 +1,13 @@
 # NUMEROLOGIC — Design System & Frontend Memory
 
-> **Last Updated:** 2026-11-27  
-> **Canonical Spec:** `docs/color-palette.md` | **Stylesheets:** `src/styles/tokens.css`, `global.css`, `home.css`, `numbers.css`, `services.css`, `pricing.css`, `testimonials.css`
+> **Last Updated:** 2026-11-30  
+> **Canonical Spec:** `docs/design-system.md` & `docs/architecture.md`  
+> **Global Stylesheets:** `src/styles/tokens.css`, `src/styles/global.css`, `src/styles/spotlight.css`  
+> **Co-located Page Stylesheets:** `src/pages/{home,numbers,services,pricing,testimonials,legal}/*.css`
 
 ## 3-Color Palette Architecture (80 / 20 Rule)
 
-Derived directly from `numerologic-logo.jpeg` (Deep Forest Emerald + Antique Gold):
+Derived directly from `public/numerologic-logo.jpeg` (Deep Forest Emerald + Antique Gold):
 
 1. **Forest Emerald (~40% — Primary Foundation):**
    - Dark surfaces: `--emerald-950` (`#0a1f14`), `--emerald-900` (`#0f2b1c`), `--emerald-800` (`#163b28`)
@@ -20,8 +22,8 @@ Derived directly from `numerologic-logo.jpeg` (Deep Forest Emerald + Antique Gol
 
 ## Frontend Architecture Conventions
 
-- **Stack:** React 19 + TypeScript 5 (strict) + Vite 6 + React Router v7 with layered modern CSS (`tokens.css`, `global.css`, and page stylesheets).
+- **Stack:** React 19 + TypeScript 5 (strict) + Vite 6 + React Router v7 with feature-folder pages (`src/pages/<feature>/index.tsx` + co-located CSS) and shared primitives (`PageHero`, `PageClosingCta`, `SpotlightCard`, `BrandMark`, `NumberBar`, `ScrollProgress`, `useSlidingPill`).
 - **CSS Layers:** `@layer reset, tokens, base, components, utilities;` — no wildcard margin/padding resets, no hardcoded hex/rgba in components (use Tier 2 semantic tokens and `color-mix(in oklab, ...)`).
-- **Navbar & Motion:** Translucent frosted-glass sticky navbar (`52%` `--surface-dark` tint + `backdrop-filter: blur(10px) saturate(160%)`) activating past `scrollY > 24px` on Home (always active on subpages); Home sections framed at `min-height: 100svh` on desktop (`> 1024px`); unified site-wide compositor-only `.scroll-reveal` animation system mounted once in `RootLayout.tsx` + `global.css`.
-- **Accessibility Baseline:** WCAG 2.1 AA contrast across all 17 text/surface pairs, `:focus-visible` rings, skip link, `<main>` landmark, keyboard-accessible cards/tabs/disclosures, focus-trapped modal, `⚠`/`✓` non-color status cues, `prefers-reduced-motion`, and `forced-colors: active`.
+- **Navbar & Motion:** Translucent frosted-glass sticky navbar (`52%` `--surface-dark` tint + `backdrop-filter: blur(10px) saturate(160%)`) activating past `scrollY > 24px` on Home (always active on subpages); Home sections framed at `min-height: 100svh` on desktop (`> 1024px`); single site-wide compositor-only `.scroll-reveal` animation system mounted once in `RootLayout.tsx` + `global.css`.
+- **Accessibility Baseline:** WCAG 2.1 AA contrast across all 17 text/surface pairs, `:focus-visible` rings, skip link, `<main>` landmark, keyboard-accessible cards/tabs/disclosures, `inert` on inactive panels, `⚠`/`✓` non-color status cues, `prefers-reduced-motion`, and `forced-colors: active`.
 - **Typography:** `'Lucida Fax', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif` (`--font-serif`).

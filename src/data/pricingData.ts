@@ -37,7 +37,7 @@ export const PRICING_SEED_DATA: PricingCatalogData = {
       id: 'numerology-consultations',
       group: 'Numerology Consultations',
       subtitle:
-        'Personal name harmonization, complete household alignment, and commercial brand naming.',
+        'Personal name harmonization, complete household alignment, and commercial brand naming. Consultation fees are the same for both Indian (Chaldean) and Western (Pythagorean) numerology.',
       displayOrder: 1,
       items: [
         {
@@ -89,27 +89,12 @@ export const PRICING_SEED_DATA: PricingCatalogData = {
       ],
     },
     {
-      id: 'graphology-vaastu-consultations',
-      group: 'Graphology & Vaastu Consultations',
+      id: 'vaastu-consultations',
+      group: 'Vaastu Consultations',
       subtitle:
-        'Signature calibration, handwriting profiling, and elemental alignment for residences and workplaces.',
+        'Elemental and directional alignment for residences, corporate offices, and industrial spaces.',
       displayOrder: 2,
       items: [
-        {
-          id: 'signature-analysis',
-          serviceName: 'SIGNATURE ANALYSIS',
-          displayName: 'Signature Analysis',
-          description:
-            'Detailed stroke and signature review with tailored Graphotherapy refinement.',
-          priceINR: 5100,
-          displayINR: 'Rs. 5,100/-',
-          priceUSD: 149,
-          displayUSD: 'US$ 149',
-          relatedServiceRoute: '/services#graphology',
-          bookingService: 'Graphology / Handwriting Analysis',
-          active: true,
-          displayOrder: 1,
-        },
         {
           id: 'vaastu-home',
           serviceName: 'VAASTU FOR HOME',
@@ -124,7 +109,7 @@ export const PRICING_SEED_DATA: PricingCatalogData = {
           bookingService: 'Vaastu Shastra',
           featured: true,
           active: true,
-          displayOrder: 2,
+          displayOrder: 1,
         },
         {
           id: 'vaastu-office-factory',
@@ -139,7 +124,7 @@ export const PRICING_SEED_DATA: PricingCatalogData = {
           relatedServiceRoute: '/services#vaastu-shastra',
           bookingService: 'Vaastu Shastra',
           active: true,
-          displayOrder: 3,
+          displayOrder: 2,
         },
       ],
     },
@@ -197,73 +182,6 @@ export const PRICING_SEED_DATA: PricingCatalogData = {
       ],
     },
   ],
-  paymentInstructions:
-    'Payment is accepted in cash or crossed bank cheque / draft drawn in favor of the respective beneficiary trust, or can be deposited directly in any branch of the banks listed below. Please send us the deposit slip via e-mail or fax.',
-  beneficiaries: [
-    {
-      id: 'mother-and-child-foundation',
-      beneficiaryName: 'MOTHER AND CHILD WELFARE AND RESEARCH FOUNDATION INDIA',
-      accounts: [
-        {
-          bank: 'HDFC BANK',
-          accountType: 'SAVINGS ACCOUNT',
-          accountNumber: '06931450000156',
-          swift: 'HDFCINBBCAL',
-          branch: 'PARK STREET BRANCH, KOLKATA',
-          branchAddress: 'HDFC BANK LIMITED, 31, CHOWRINGHEE ROAD, KOLKATA - 700 016',
-        },
-        {
-          bank: 'ICICI BANK',
-          accountType: 'SAVINGS ACCOUNT',
-          accountNumber: '018701013557',
-        },
-        {
-          bank: 'BANK OF BARODA (BOB)',
-          accountType: 'SAVINGS ACCOUNT',
-          accountNumber: '30620100002319',
-        },
-        {
-          bank: 'STATE BANK OF INDIA (SBI)',
-          accountType: 'SAVINGS ACCOUNT',
-          accountNumber: '30900140929',
-        },
-      ],
-    },
-    {
-      id: 'miracles-home-trust',
-      beneficiaryName: 'MIRACLES HOME AND RESEARCH TRUST',
-      accounts: [
-        {
-          bank: 'HDFC BANK',
-          accountType: 'SAVINGS ACCOUNT',
-          accountNumber: '06931450000139',
-          swift: 'HDFCINBBCAL',
-          branch: 'PARK STREET BRANCH, KOLKATA',
-          branchAddress: 'HDFC BANK LIMITED, 31, CHOWRINGHEE ROAD, KOLKATA - 700 016',
-        },
-        {
-          bank: 'STATE BANK OF INDIA (SBI)',
-          accountType: 'SAVINGS ACCOUNT',
-          accountNumber: '30333034143',
-        },
-        {
-          bank: 'ICICI BANK',
-          accountType: 'SAVINGS ACCOUNT',
-          accountNumber: '083701000588',
-        },
-        {
-          bank: 'BANK OF BARODA (BOB)',
-          accountType: 'SAVINGS ACCOUNT',
-          accountNumber: '30620100002331',
-        },
-        {
-          bank: 'CANARA BANK',
-          accountType: 'SAVINGS ACCOUNT',
-          accountNumber: '0145101050095',
-        },
-      ],
-    },
-  ],
   ngoPledge: {
     quote:
       'ALL THE FUNDS GENERATED FROM "NUMEROLOGIC" ARE USED FOR THE WELFARE OF CHILDREN WITH MENTAL RETARDATION, AUTISM, ETC. VIA OUR RESIDENTIAL SCHOOL "MOTHER AND CHILD".',
@@ -275,9 +193,9 @@ export const PRICING_SEED_DATA: PricingCatalogData = {
 };
 
 export const PRICING_SEO: PageMetaOptions = {
-  title: 'Consultation Charges & Payment Details | NUMEROLOGIC by Abhhey Kripallani',
+  title: 'Consultation Charges | NUMEROLOGIC by Abhhey Kripallani',
   description:
-    'View NUMEROLOGIC consultation charges in INR and USD for Name Analysis, Family Consultation, Business Naming, Signature Analysis, Vaastu Shastra, and Horoscopes. All funds support the Mother and Child special school.',
+    'View NUMEROLOGIC consultation charges in INR and USD for Name Analysis, Family Consultation, Business Naming, Vaastu Shastra, and Horoscopes. All funds support the Mother and Child special school.',
   canonicalPath: '/pricing',
   ogType: 'website',
   keywords: [
@@ -286,7 +204,6 @@ export const PRICING_SEO: PageMetaOptions = {
     'Name Analysis Fee',
     'Vaastu Consultation Charges',
     'Business Name Analysis',
-    'Signature Analysis Fee',
     'Mother and Child School Kolkata',
   ],
   structuredData: [
@@ -296,7 +213,7 @@ export const PRICING_SEO: PageMetaOptions = {
       name: 'NUMEROLOGIC Consultation Charges',
       url: 'https://www.numerologic.co.in/pricing',
       description:
-        'Consultation fees for Numerology, Graphology, Vaastu Shastra, and Horoscope reports by Dr. Abhaey A Kripalani (Abhhey Kripallani).',
+        'Consultation fees for Numerology, Vaastu Shastra, and Horoscope reports by Dr. Abhaey A Kripalani (Abhhey Kripallani).',
     },
     {
       '@context': 'https://schema.org',

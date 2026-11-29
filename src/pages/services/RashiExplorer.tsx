@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { RASHIS } from '@/data/rashiData';
+import './rashi-explorer.css';
 
 export function RashiExplorer() {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const current = RASHIS[selectedIndex];
 
   return (
-    <div className="rashi-explorer service-reveal">
+    <div className="rashi-explorer scroll-reveal">
       <div className="rashi-explorer__pills" role="tablist" aria-label="12 Indian Rashis">
         {RASHIS.map((item, index) => {
           const isSelected = index === selectedIndex;

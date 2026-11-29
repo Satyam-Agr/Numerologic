@@ -1,3 +1,4 @@
+import { SpotlightCard } from '@/components/ui/SpotlightCard';
 import type { NumberProfile, NumberValue } from '@/types';
 
 interface NumberSpotlightProps {
@@ -23,24 +24,43 @@ export function NumberSpotlight({
       aria-label={`Detailed traits for Number ${profile.number}`}
     >
       <div className="number-spotlight-band__inner">
-        <article key={profile.number} className="number-spotlight">
-          <span className="number-spotlight__watermark" aria-hidden="true">
-            0{profile.number}
-          </span>
+        <SpotlightCard
+          key={profile.number}
+          watermark={`0${profile.number}`}
+          badgeText={String(profile.number)}
+          badgeDot
+          kicker={`EXPRESSION NUMBER 0${profile.number}${
+            isDefaultOne ? ' · BEGINNING OF THE SEQUENCE' : ' · SELECTED VIBRATION'
+          }`}
+          title={profile.archetype}
+          titleAs="h2"
+          className="number-spotlight"
+          footer={
+            <>
+              <button
+                type="button"
+                className="link-arrow spotlight-nav-btn spotlight-nav-btn--prev"
+                onClick={() => onSelect(prevNum)}
+              >
+                <span className="spotlight-nav-btn__arrow" aria-hidden="true">
+                  &larr;
+                </span>
+                <span>NUMBER 0{prevNum}</span>
+              </button>
 
-          <div className="number-spotlight__header">
-            <div className="number-spotlight__badge" aria-hidden="true">
-              <span>{profile.number}</span>
-            </div>
-            <div>
-              <p className="number-spotlight__kicker">
-                EXPRESSION NUMBER 0{profile.number}
-                {isDefaultOne ? ' · BEGINNING OF THE SEQUENCE' : ' · SELECTED VIBRATION'}
-              </p>
-              <h2 className="number-spotlight__title">{profile.archetype}</h2>
-            </div>
-          </div>
-
+              <button
+                type="button"
+                className="link-arrow spotlight-nav-btn spotlight-nav-btn--next"
+                onClick={() => onSelect(nextNum)}
+              >
+                <span>NUMBER 0{nextNum}</span>
+                <span className="spotlight-nav-btn__arrow" aria-hidden="true">
+                  &rarr;
+                </span>
+              </button>
+            </>
+          }
+        >
           <div className="number-spotlight__grid">
             <div className="trait-panel trait-panel--positive">
               <h3 className="trait-panel__heading">
@@ -67,31 +87,7 @@ export function NumberSpotlight({
             <span className="number-spotlight__growth-label">GUIDANCE FOR BALANCE</span>
             <p className="number-spotlight__growth-text">{profile.growthTip}</p>
           </div>
-
-          <div className="number-spotlight__nav">
-            <button
-              type="button"
-              className="link-arrow spotlight-nav-btn spotlight-nav-btn--prev"
-              onClick={() => onSelect(prevNum)}
-            >
-              <span className="spotlight-nav-btn__arrow" aria-hidden="true">
-                &larr;
-              </span>
-              <span>NUMBER 0{prevNum}</span>
-            </button>
-
-            <button
-              type="button"
-              className="link-arrow spotlight-nav-btn spotlight-nav-btn--next"
-              onClick={() => onSelect(nextNum)}
-            >
-              <span>NUMBER 0{nextNum}</span>
-              <span className="spotlight-nav-btn__arrow" aria-hidden="true">
-                &rarr;
-              </span>
-            </button>
-          </div>
-        </article>
+        </SpotlightCard>
       </div>
     </section>
   );

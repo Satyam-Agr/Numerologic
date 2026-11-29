@@ -1,12 +1,146 @@
 import type { PageMetaOptions } from '@/hooks/usePageMeta';
+import type { ServiceSlug } from '@/types';
+
+export interface ServiceHighlightItem {
+  slug: ServiceSlug;
+  indexLabel: string;
+  shortLabel: string;
+  title: string;
+  tagline: string;
+  overview: string;
+  bookingValue: string;
+  highlights: readonly [
+    { label: string; heading: string; detail: string },
+    { label: string; heading: string; detail: string },
+  ];
+  idealFor: readonly [string, string, string];
+}
+
+export const SERVICE_HIGHLIGHTS: readonly ServiceHighlightItem[] = [
+  {
+    slug: 'indian-numerology',
+    indexLabel: '01',
+    shortLabel: 'Chaldean',
+    title: 'Indian (Chaldean) Numerology',
+    tagline: 'Compound vibrations, name correction & auspicious timing.',
+    overview:
+      'Rooted in ancient Babylon and Indian tradition, Chaldean Numerology unites phonetic sound vibrations with planetary forces—focusing on the name people actually call you, without requiring birth time.',
+    bookingValue: 'Indian (Chaldean) Numerology',
+    highlights: [
+      {
+        label: 'Core Method',
+        heading: 'Compound Numbers & Sacred 9',
+        detail:
+          'Single digits reflect outward traits while double-digit compound totals reveal deeper karmic patterns; 9 is held sacred.',
+      },
+      {
+        label: 'Auspicious Timing',
+        heading: 'Rahukaal & Ketukaal Guidance',
+        detail:
+          'Practical weekly timing windows help schedule launches, signings, and unfamiliar journeys with steadier alignment.',
+      },
+    ],
+    idealFor: [
+      'Personal name optimization',
+      'Business & brand naming',
+      'Auspicious timing & destiny mapping',
+    ],
+  },
+  {
+    slug: 'western-numerology',
+    indexLabel: '02',
+    shortLabel: 'Pythagorean',
+    title: 'Western (Pythagorean) Numerology',
+    tagline: 'Sacred geometry of numbers 1–9 & Master Numbers 11 and 22.',
+    overview:
+      'Attributed to 6th-century BCE philosopher Pythagoras, Western Numerology maps letters A–Z across 1–9 to reveal character blueprints, talents, and life cycles while honoring Master Numbers 11 and 22.',
+    bookingValue: 'Western (Pythagorean) Numerology',
+    highlights: [
+      {
+        label: 'Core Method',
+        heading: 'Sequential A–Z Blueprint (1–9)',
+        detail:
+          'Maps every letter systematically to 1–9, reducing totals to illuminate core personality, talents, and recurring cycles.',
+      },
+      {
+        label: 'Elevated Plane',
+        heading: 'Master Numbers 11 & 22',
+        detail:
+          'Preserves 11 (Intuitive Illuminator) and 22 (Master Builder) unreduced to honor heightened vision and responsibility.',
+      },
+    ],
+    idealFor: [
+      'Self-discovery & career alignment',
+      'Birth date & expression profiling',
+      'Master Numbers 11 & 22 insight',
+    ],
+  },
+  {
+    slug: 'vaastu-shastra',
+    indexLabel: '03',
+    shortLabel: 'Vaastu',
+    title: 'Vaastu Shastra',
+    tagline: 'Balancing the Paanchbhootas for homes, offices & factories.',
+    overview:
+      'From Sanskrit Vasthu (dwelling) and Shastra (knowledge), Vaastu aligns living and working spaces with sunlight, magnetic polarity, and the five elements—often harmonized without structural demolition.',
+    bookingValue: 'Vaastu Shastra',
+    highlights: [
+      {
+        label: 'Core Method',
+        heading: 'The Five Elements (Paanchbhootas)',
+        detail:
+          'Balances Earth, Water, Air, Fire, and Space (Brahmasthan) so natural light, airflow, and grounding support daily vitality.',
+      },
+      {
+        label: 'Consultancy Scope',
+        heading: 'Homes, Offices & Industrial Units',
+        detail:
+          'Room-by-room residential audits, executive seating flow, and Vaastu + Numerology alignment without heavy reconstruction.',
+      },
+    ],
+    idealFor: [
+      'Residential homes & flats',
+      'Corporate offices & retail spaces',
+      'Industrial factories & plot planning',
+    ],
+  },
+  {
+    slug: 'baby-names',
+    indexLabel: '04',
+    shortLabel: 'Baby Names',
+    title: 'Baby / Child Names',
+    tagline: 'Harmonious, meaningful naming guided by Numerology & Rashi.',
+    overview:
+      'Because a child’s name is spoken thousands of times across a lifetime, we harmonize cultural meaning, auspicious Rashi starting syllables, and balanced Chaldean vibrations across all naming traditions.',
+    bookingValue: 'Baby / Child Names',
+    highlights: [
+      {
+        label: 'Core Method',
+        heading: '12-Rashi Syllable Alignment',
+        detail:
+          'Pairs your child’s Moon Rashi planetary lord and auspicious starting syllables with harmonious acoustic flow.',
+      },
+      {
+        label: 'Inclusive Heritage',
+        heading: 'Meaning + Numerical Vibration',
+        detail:
+          'Curated name options across Hindu, Sikh, Muslim, Christian, Jain, Sanskrit, and modern global traditions.',
+      },
+    ],
+    idealFor: [
+      'Newborn naming consultations',
+      'Rashi & syllable matching',
+      'Spelling harmonization for children',
+    ],
+  },
+] as const;
 
 export const CHAPTER_NAV = [
   { id: 'indian-numerology', num: '01', short: 'Chaldean' },
   { id: 'western-numerology', num: '02', short: 'Pythagorean' },
-  { id: 'graphology', num: '03', short: 'Graphology' },
-  { id: 'vaastu-shastra', num: '04', short: 'Vaastu' },
-  { id: 'baby-names', num: '05', short: 'Baby Names' },
-  { id: 'allied-consultations', num: '06', short: 'Allied' },
+  { id: 'vaastu-shastra', num: '03', short: 'Vaastu' },
+  { id: 'baby-names', num: '04', short: 'Baby Names' },
+  { id: 'allied-consultations', num: '05', short: 'Allied' },
 ] as const;
 
 export const CHAPTER_IDS = CHAPTER_NAV.map((item) => item.id);
@@ -42,49 +176,6 @@ export const PYTHAGOREAN_CHART = [
   { num: 7, letters: 'G · P · Y' },
   { num: 8, letters: 'H · Q · Z' },
   { num: 9, letters: 'I · R' },
-] as const;
-
-export const GRAPHOLOGY_FEATURES = [
-  {
-    name: 'Slant',
-    summary:
-      'Emotional responsiveness — Right (expressive), Vertical (objective), Left (inward reserve).',
-  },
-  {
-    name: 'Size',
-    summary:
-      'Measured across 3 zones (9mm benchmark) — Large (outgoing), Small (concentrated & analytical).',
-  },
-  {
-    name: 'Pen Pressure',
-    summary:
-      'Emotional intensity and vitality — Heavy (deep commitment), Light (empathy & sensitivity).',
-  },
-  {
-    name: 'Upper Zone (l, t, h, d)',
-    summary:
-      'Intellect, ideals & aspirations — Tall strokes signal ambition; balanced loops show grounded imagination.',
-  },
-  {
-    name: 'Lower Zone (g, y, p, j)',
-    summary:
-      'Physical drive & material follow-through — Cradle strokes reflect diplomacy; full loops indicate vitality.',
-  },
-  {
-    name: 'Word & Line Spacing',
-    summary:
-      'Wide spacing values autonomy and perspective; narrow spacing thrives on closeness and quick action.',
-  },
-  {
-    name: 'Page Margins',
-    summary:
-      'Symbolic timeline: Left = roots/past, Right = future/others, Top = aspirations, Bottom = practicality.',
-  },
-  {
-    name: 'Connecting Styles',
-    summary:
-      'Arcade (loyal), Garland (warm), Angle (analytical), Thread (agile), and Wavyline (adaptable mastery).',
-  },
 ] as const;
 
 export const PAANCHBHOOTAS = [
@@ -134,7 +225,6 @@ export const ALLIED_CONSULTATIONS = [
   'Numerology Solutions, Character & Destiny Predictions',
   "Precautions, list of Do's and Don'ts",
   'Business Names & Trades suitable for you',
-  'Graphology Solutions',
   'Vaastu Consultation for Home and Office, etc.',
   'Kundli (Computerized Horoscopes)',
   'Predictions with Astrology / Palmistry',
@@ -147,16 +237,15 @@ export const ALLIED_CONSULTATIONS = [
 ] as const;
 
 export const SERVICES_SEO: PageMetaOptions = {
-  title: 'Our Services — Numerology, Graphology, Vaastu & Baby Naming | NUMEROLOGIC',
+  title: 'Our Services — Numerology, Vaastu & Baby Naming | NUMEROLOGIC',
   description:
-    'Explore NUMEROLOGIC’s five core disciplines: Indian (Chaldean) Numerology, Western (Pythagorean) Numerology, Graphology & Graphotherapy, Vaastu Shastra, Baby/Child Naming with 12-Rashi syllables, and 13 allied consultations.',
+    'Explore NUMEROLOGIC’s four core disciplines: Indian (Chaldean) Numerology, Western (Pythagorean) Numerology, Vaastu Shastra, Baby/Child Naming with 12-Rashi syllables, and 12 allied consultations.',
   canonicalPath: '/services',
   ogType: 'website',
   keywords: [
     'Numerology Services India',
     'Chaldean Numerology Consultation',
     'Pythagorean Numerology',
-    'Graphology Handwriting Analysis',
     'Vaastu Shastra Consultancy',
     'Baby Name Numerology Rashi',
   ],
@@ -164,10 +253,10 @@ export const SERVICES_SEO: PageMetaOptions = {
     {
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
-      name: 'NUMEROLOGIC Services — Numerology, Graphology, Vaastu & Baby Naming',
+      name: 'NUMEROLOGIC Services — Numerology, Vaastu & Baby Naming',
       url: 'https://www.numerologic.co.in/services',
       description:
-        'Explore NUMEROLOGIC’s five flagship consultancy services: Indian (Chaldean) Numerology, Western (Pythagorean) Numerology, Graphology, Vaastu Shastra, and Baby/Child Naming.',
+        'Explore NUMEROLOGIC’s four flagship consultancy services: Indian (Chaldean) Numerology, Western (Pythagorean) Numerology, Vaastu Shastra, and Baby/Child Naming.',
     },
     {
       '@context': 'https://schema.org',

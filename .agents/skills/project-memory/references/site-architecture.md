@@ -13,7 +13,6 @@ Every directory under `content/site/` mirrors its target URL path so any modern 
 | `/services` | `content/site/services/page.json` | `services-index` | `hybrid` | `index.html`, `numerology-aboutus.html` |
 | `/services/indian-numerology` | `content/site/services/indian-numerology/page.json` | `service` | `remodeled-editorial` | `numerology-india.html` |
 | `/services/western-numerology` | `content/site/services/western-numerology/page.json` | `service` | `remodeled-editorial` | `numerology-western.html` |
-| `/services/graphology` | `content/site/services/graphology/page.json` | `service` | `remodeled-editorial` | `graphology-india01.html`, `02.html`, `03.html` |
 | `/services/vaastu-shastra` | `content/site/services/vaastu-shastra/page.json` | `service` | `remodeled-editorial` | `vaastu-shastra-india01.html`, `02.html` |
 | `/services/baby-names` | `content/site/services/baby-names/page.json` | `service` | `remodeled-editorial` | `numerology-babynames.html` |
 | `/pricing` | `content/site/pricing/page.json` + `src/data/pricingData.ts` | `pricing` | `preserved-pending-client-update` (API-ready via `usePricingCatalog`) | `numerology-query.html`, `numerology-family.html`, `numerology-thankyou.html` |
@@ -27,6 +26,8 @@ Every directory under `content/site/` mirrors its target URL path so any modern 
 | `/blog/business-partnerships-compatibility` | `content/site/blog/business-partnerships-compatibility/post.json` | `blog-post` | `remodeled-editorial` | `numerology-partnerships01.html` – `04.html` |
 | `/blog/founder-story-and-clientele` | `content/site/blog/founder-story-and-clientele/post.json` | `blog-post` | `preserved-business-data` | `numerology-aboutus.html`, `numerology-clientale.html` |
 | `/blog/news-and-media` | `content/site/blog/news-and-media/post.json` | `blog-post` | `preserved-business-data` | `numerology-media.html` |
+| `/privacy` | `content/site/privacy/page.json` + `src/data/legalData.ts` | `legal` | `new-legal-draft` (`pendingClientReview: true`) | *(none — newly authored)* |
+| `/terms` | `content/site/terms/page.json` + `src/data/legalData.ts` | `legal` | `new-legal-draft` (`pendingClientReview: true`) | *(none — newly authored)* |
 
 ## Common JSON Conventions
 
@@ -37,3 +38,4 @@ Every directory under `content/site/` mirrors its target URL path so any modern 
   - `preserved-pending-client-update` — Legacy data kept intact awaiting client replacement
   - `remodeled-editorial` — Generic articles enhanced & normalized
   - `hybrid` — Combines preserved business facts with enhanced editorial framing
+  - `new-legal-draft` — Newly authored legal policy (not present in legacy archive) awaiting client/legal sign-off

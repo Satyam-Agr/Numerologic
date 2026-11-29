@@ -4,61 +4,6 @@
    ========================================== */
 
 @layer components {
-  /* ---------- Page Hero ---------- */
-  .numbers-hero {
-    background-color: var(--surface-dark);
-    padding: 8.5rem 3rem 3.5rem;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .numbers-hero::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(
-      ellipse at 80% 25%,
-      color-mix(in oklab, var(--accent-primary) 9%, transparent) 0%,
-      transparent 60%
-    );
-    pointer-events: none;
-  }
-
-  .numbers-hero__inner {
-    max-width: var(--max-width);
-    margin-inline: auto;
-    position: relative;
-    z-index: 2;
-  }
-
-  .numbers-hero__label {
-    font-size: 0.7rem;
-    letter-spacing: 0.2em;
-    color: var(--accent-primary);
-    margin-block-end: 1.25rem;
-  }
-
-  .numbers-hero__heading {
-    font-size: clamp(2.3rem, 4.5vw, 3.6rem);
-    font-weight: 400;
-    line-height: 1.15;
-    color: var(--ink-on-dark);
-    max-width: 780px;
-    margin-block-end: 1.25rem;
-  }
-
-  .numbers-hero__heading em {
-    color: var(--accent-primary);
-  }
-
-  .numbers-hero__sub {
-    font-size: 0.96rem;
-    color: var(--ink-on-dark-muted);
-    max-width: 640px;
-    line-height: 1.7;
-    margin-block-end: 0.85rem;
-  }
-
   .numbers-hero__intro {
     font-size: 0.84rem;
     color: var(--ink-on-dark-subtle);
@@ -112,87 +57,21 @@
   }
 
   .number-spotlight {
-    position: relative;
-    background-color: var(--surface-card);
-    border: 1px solid var(--border-subtle);
-    border-block-start: 3px solid var(--accent-primary);
-    border-radius: var(--radius-card);
     padding: 1.65rem 2.25rem 1.35rem;
-    box-shadow: var(--shadow-elevated);
-    overflow: hidden;
     /* Fixed desktop frame height so switching numbers never shifts layout */
     display: grid;
     grid-template-rows: auto 1fr auto auto;
     height: 460px;
   }
 
+  .number-spotlight .spotlight-card__header {
+    margin-block-end: 1.25rem;
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     .number-spotlight {
       animation: spotlight-fade 360ms var(--ease-calm) both;
     }
-  }
-
-  .number-spotlight__watermark {
-    position: absolute;
-    inset-block-start: -0.9rem;
-    inset-inline-end: 1.25rem;
-    font-size: clamp(5.5rem, 11vw, 9.5rem);
-    font-style: italic;
-    line-height: 1;
-    color: color-mix(in oklab, var(--accent-primary) 10%, transparent);
-    pointer-events: none;
-    user-select: none;
-  }
-
-  .number-spotlight__header {
-    display: flex;
-    align-items: center;
-    gap: 1.25rem;
-    margin-block-end: 1.25rem;
-    position: relative;
-    z-index: 2;
-  }
-
-  .number-spotlight__badge {
-    width: 58px;
-    height: 58px;
-    flex-shrink: 0;
-    border-radius: 50%;
-    border: 1.5px solid var(--accent-primary);
-    background-color: var(--surface-dark);
-    color: var(--accent-bright);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.75rem;
-    position: relative;
-  }
-
-  .number-spotlight__badge::before {
-    content: '';
-    position: absolute;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background-color: var(--accent-primary);
-    inset-block-start: 3px;
-    inset-inline-end: 8px;
-  }
-
-  .number-spotlight__kicker {
-    font-size: 0.66rem;
-    letter-spacing: 0.2em;
-    font-weight: 700;
-    color: var(--accent-ink-light);
-    margin-block-end: 0.25rem;
-  }
-
-  .number-spotlight__title {
-    font-size: clamp(1.45rem, 2.4vw, 2rem);
-    font-weight: 400;
-    font-style: italic;
-    color: var(--ink-primary);
-    line-height: 1.18;
   }
 
   .number-spotlight__grid {
@@ -275,15 +154,6 @@
   }
 
   /* ---------- Spotlight Prev / Next Buttons with Hover Pill-Box Animation ---------- */
-  .number-spotlight__nav {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding-block-start: 1rem;
-    border-block-start: 1px solid var(--border-subtle);
-  }
-
   .spotlight-nav-btn {
     position: relative;
     gap: 0.55rem;
@@ -294,7 +164,6 @@
     transition: color 220ms var(--ease-out);
   }
 
-  /* Invisible pill box at rest — smoothly scales & fades in on hover/focus */
   .spotlight-nav-btn::before {
     content: '';
     position: absolute;
@@ -461,63 +330,6 @@
     padding: 0.85rem 1.15rem;
     line-height: 1.65;
   }
-
-  /* ---------- Closing CTA ---------- */
-  .numbers-cta {
-    background-color: var(--surface-dark);
-    padding: 5.5rem 3rem;
-    text-align: center;
-  }
-
-  .numbers-cta__inner {
-    max-width: 720px;
-    margin-inline: auto;
-  }
-
-  .numbers-cta__kicker {
-    font-size: 0.7rem;
-    letter-spacing: 0.2em;
-    color: var(--accent-primary);
-    margin-block-end: 1.25rem;
-  }
-
-  .numbers-cta__heading {
-    font-size: clamp(2rem, 4vw, 3rem);
-    font-weight: 400;
-    color: var(--ink-on-dark);
-    margin-block-end: 1.25rem;
-  }
-
-  .numbers-cta__heading em {
-    color: var(--accent-primary);
-  }
-
-  .numbers-cta__desc {
-    color: var(--ink-on-dark-muted);
-    line-height: 1.75;
-    margin-block-end: 2.25rem;
-  }
-
-  .numbers-cta__actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 1.5rem;
-  }
-
-  .numbers-cta__secondary {
-    font-size: 0.78rem;
-    letter-spacing: 0.16em;
-    font-weight: 700;
-    color: var(--ink-on-dark);
-    padding-block-end: 4px;
-    border-block-end: 1px solid var(--accent-primary);
-  }
-
-  .numbers-cta__secondary:hover {
-    color: var(--accent-bright);
-  }
 }
 
 @layer utilities {
@@ -539,15 +351,6 @@
   }
 
   @media (max-width: 768px) {
-    .numbers-hero {
-      padding: calc(6rem + env(safe-area-inset-top)) 1.25rem 2.25rem;
-    }
-
-    .numbers-hero__heading {
-      font-size: 2rem;
-      margin-block-end: 1rem;
-    }
-
     .numbers-interactive-stage {
       padding-block: 1rem 2rem;
     }
@@ -560,8 +363,7 @@
       padding: 1rem 1rem 0;
     }
 
-    .numbers-directory,
-    .numbers-cta {
+    .numbers-directory {
       padding: 3.25rem 1.25rem;
     }
 
@@ -569,27 +371,8 @@
       padding: 1.4rem 1.2rem 1.15rem;
     }
 
-    .number-spotlight__watermark {
-      font-size: 4.5rem;
-      inset-block-start: -0.4rem;
-      inset-inline-end: 0.75rem;
-    }
-
-    .number-spotlight__header {
-      flex-direction: row;
-      align-items: center;
-      gap: 0.9rem;
+    .number-spotlight .spotlight-card__header {
       margin-block-end: 1rem;
-    }
-
-    .number-spotlight__badge {
-      width: 48px;
-      height: 48px;
-      font-size: 1.45rem;
-    }
-
-    .number-spotlight__title {
-      font-size: 1.35rem;
     }
 
     .trait-panel {
@@ -620,20 +403,9 @@
     .number-card__title {
       font-size: 1.18rem;
     }
-
-    .numbers-cta__actions {
-      flex-direction: column;
-      align-items: stretch;
-    }
-
-    .numbers-cta__actions .cta-section__btn {
-      text-align: center;
-      min-height: 48px;
-    }
   }
 
   @media (forced-colors: active) {
-    .number-spotlight,
     .number-card,
     .trait-panel,
     .spotlight-nav-btn:hover::before {

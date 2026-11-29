@@ -27,7 +27,7 @@ export function TestimonialsSection() {
       aria-labelledby="home-testimonials-heading"
     >
       <div className="home-testimonials__inner">
-        <div className="home-testimonials__header home-reveal">
+        <div className="home-testimonials__header scroll-reveal">
           <div>
             <p className="home-testimonials__label">CLIENT REFLECTIONS</p>
             <h2 id="home-testimonials-heading" className="home-testimonials__heading">
@@ -70,7 +70,7 @@ export function TestimonialsSection() {
               return (
                 <article
                   key={item.id}
-                  className="testimonial-preview-card home-reveal"
+                  className="testimonial-preview-card scroll-reveal"
                   style={{ '--reveal-delay': `${80 + index * 85}ms` } as CSSProperties}
                 >
                   <header className="testimonial-preview-card__head">
@@ -112,7 +112,7 @@ export function TestimonialsSection() {
           </div>
         )}
 
-        <div className="home-testimonials__footer home-reveal" style={{ '--reveal-delay': '240ms' } as CSSProperties}>
+        <div className="home-testimonials__footer scroll-reveal" style={{ '--reveal-delay': '240ms' } as CSSProperties}>
           <p className="home-testimonials__trust">
             Trusted by <strong>122+ named corporate &amp; prominent clients</strong>{' '}
             worldwide since 1997.

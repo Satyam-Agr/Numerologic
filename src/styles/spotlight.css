@@ -1,0 +1,142 @@
+/* ==========================================
+   NUMEROLOGIC — SHARED SPOTLIGHT CARD FRAME
+   Used by NumberSpotlight (/numbers) and ServiceHighlight (/services)
+   ========================================== */
+
+@layer components {
+  .spotlight-card {
+    position: relative;
+    background-color: var(--surface-card);
+    border: 1px solid var(--border-subtle);
+    border-block-start: 3px solid var(--accent-primary);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-elevated);
+    overflow: hidden;
+  }
+
+  .spotlight-card__watermark {
+    position: absolute;
+    inset-block-start: -0.9rem;
+    inset-inline-end: 1.25rem;
+    font-size: clamp(5.5rem, 11vw, 9.5rem);
+    font-style: italic;
+    line-height: 1;
+    color: color-mix(in oklab, var(--accent-primary) 10%, transparent);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .spotlight-card__header {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .spotlight-card__badge {
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    border: 1.5px solid var(--accent-primary);
+    background-color: var(--surface-dark);
+    color: var(--accent-bright);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    position: relative;
+  }
+
+  .spotlight-card__badge--dot {
+    width: 58px;
+    height: 58px;
+    font-size: 1.75rem;
+  }
+
+  .spotlight-card__badge--dot::before {
+    content: '';
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--accent-primary);
+    inset-block-start: 3px;
+    inset-inline-end: 8px;
+  }
+
+  .spotlight-card__titles {
+    min-width: 0;
+  }
+
+  .spotlight-card__kicker {
+    font-size: 0.66rem;
+    letter-spacing: 0.2em;
+    font-weight: 700;
+    color: var(--accent-ink-light);
+    margin-block-end: 0.25rem;
+  }
+
+  .spotlight-card__title {
+    font-size: clamp(1.45rem, 2.4vw, 2rem);
+    font-weight: 400;
+    font-style: italic;
+    color: var(--ink-primary);
+    line-height: 1.18;
+  }
+
+  .spotlight-card__tagline {
+    font-size: 0.88rem;
+    font-style: italic;
+    color: var(--ink-secondary);
+    line-height: 1.45;
+    margin-block-start: 0.2rem;
+  }
+
+  .spotlight-card__footer {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem 1.5rem;
+    padding-block-start: 0.95rem;
+    border-block-start: 1px solid var(--border-subtle);
+  }
+}
+
+@layer utilities {
+  @media (max-width: 768px) {
+    .spotlight-card__watermark {
+      font-size: 4.5rem;
+      inset-block-start: -0.4rem;
+      inset-inline-end: 0.75rem;
+    }
+
+    .spotlight-card__header {
+      gap: 0.9rem;
+    }
+
+    .spotlight-card__badge,
+    .spotlight-card__badge--dot {
+      width: 48px;
+      height: 48px;
+    }
+
+    .spotlight-card__badge--dot {
+      font-size: 1.45rem;
+    }
+
+    .spotlight-card__title {
+      font-size: 1.35rem;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .spotlight-card {
+      border: 1px solid CanvasText;
+    }
+  }
+}

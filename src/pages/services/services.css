@@ -1,69 +1,15 @@
 /* ==========================================
    NUMEROLOGIC — SERVICES PAGE (/services)
-   Vertical Editorial Scroll Chapters + Native Scroll-Driven Animations
+   Editorial Chapters + Liquid-Flow Highlight Selector
    ========================================== */
 
 @layer components {
-  /* ---------- Editorial Hero ---------- */
-  .services-hero {
-    background-color: var(--surface-dark);
-    padding: 9.5rem 3rem 4.5rem;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .services-hero::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(
-      circle at 18% 80%,
-      color-mix(in oklab, var(--accent-primary) 8%, transparent) 0%,
-      transparent 55%
-    );
-    pointer-events: none;
-  }
-
-  .services-hero__inner {
-    max-width: var(--max-width);
-    margin-inline: auto;
-    position: relative;
-    z-index: 2;
-  }
-
-  .services-hero__label {
-    font-size: 0.7rem;
-    letter-spacing: 0.22em;
-    color: var(--accent-primary);
-    margin-block-end: 1.5rem;
-  }
-
-  .services-hero__heading {
-    font-size: clamp(2.5rem, 5vw, 4.1rem);
-    font-weight: 400;
-    line-height: 1.15;
-    color: var(--ink-on-dark);
-    max-width: 820px;
-    margin-block-end: 1.5rem;
-  }
-
-  .services-hero__heading em {
-    color: var(--accent-primary);
-  }
-
-  .services-hero__sub {
-    font-size: 1rem;
-    color: var(--ink-on-dark-muted);
-    max-width: 650px;
-    line-height: 1.8;
-    margin-block-end: 3rem;
-  }
-
-  /* ---------- Chapter Jump Strip ---------- */
+  /* ---------- Chapter Jump Strip (inside PageHero) ---------- */
   .services-jump {
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem 1.5rem;
+    margin-block-start: 2.15rem;
     padding-block-start: 1.75rem;
     border-block-start: 1px solid var(--border-on-dark);
   }
@@ -93,6 +39,339 @@
     border-block-end-color: var(--accent-primary);
   }
 
+  /* ---------- Service Highlights Stage ---------- */
+  .services-highlight-stage {
+    background-color: var(--surface-tint-soft);
+    border-block-end: 1px solid var(--border-subtle);
+    padding: 1.65rem 3rem 2.1rem;
+  }
+
+  .services-highlight-stage__inner {
+    max-width: var(--max-width);
+    margin-inline: auto;
+  }
+
+  .services-highlight-stage__head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.9rem;
+    text-align: center;
+    margin-block-end: 1.15rem;
+  }
+
+  .services-highlight-stage__kicker {
+    font-size: 0.66rem;
+    letter-spacing: 0.22em;
+    font-weight: 700;
+    color: var(--accent-ink-light);
+    margin-block-end: 0.2rem;
+  }
+
+  .services-highlight-stage__title {
+    font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--ink-primary);
+  }
+
+  .services-highlight-stage__title em {
+    color: var(--accent-ink-light);
+  }
+
+  /* Continuous Liquid-Flow Pill Selector (Click + Drag with Masked Active Text) */
+  .service-pill-track {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: center;
+    gap: 0.25rem;
+    width: 100%;
+    max-width: 820px;
+    padding: 0.3rem;
+    background-color: var(--surface-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 999px;
+    box-shadow: 0 6px 20px color-mix(in oklab, var(--emerald-950) 7%, transparent);
+    user-select: none;
+    touch-action: pan-y;
+    cursor: grab;
+  }
+
+  .service-pill-track.is-dragging {
+    cursor: grabbing;
+  }
+
+  .service-pill-tab,
+  .service-pill-overlay__item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 40px;
+    padding: 0.5rem 0.9rem;
+    border: 1.5px solid transparent;
+    border-radius: 999px;
+    font-family: var(--font-serif);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .service-pill-tab {
+    position: relative;
+    z-index: 1;
+    background: transparent;
+    color: var(--ink-primary);
+    cursor: inherit;
+    transition: color var(--transition-fast);
+  }
+
+  .service-pill-tab:hover {
+    color: var(--accent-ink-light);
+  }
+
+  .service-pill-tab__num {
+    font-size: 0.68rem;
+    color: var(--accent-ink-light);
+  }
+
+  /* Static fallback before JS measures thumb */
+  .service-pill-track:not(.is-ready) .service-pill-tab[aria-selected='true'] {
+    background-color: var(--surface-dark);
+    border-color: var(--accent-primary);
+    color: var(--ink-on-dark);
+  }
+
+  .service-pill-track:not(.is-ready) .service-pill-tab[aria-selected='true'] .service-pill-tab__num {
+    color: var(--accent-bright);
+  }
+
+  /* Sliding window pill — inset shadow avoids layout border offset so text mirror aligns 1:1 */
+  .service-pill-thumb {
+    position: absolute;
+    inset-block: 0.3rem;
+    inset-inline-start: 0;
+    background-color: var(--surface-dark);
+    box-shadow: inset 0 0 0 1.5px var(--accent-primary);
+    border-radius: 999px;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0;
+    will-change: transform, width;
+  }
+
+  .service-pill-thumb.is-ready {
+    opacity: 1;
+  }
+
+  /* Active-color text mirror clipped cleanly inside .service-pill-thumb */
+  .service-pill-overlay {
+    position: absolute;
+    inset-block: -0.3rem;
+    inset-inline-start: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.3rem;
+    will-change: transform;
+  }
+
+  .service-pill-overlay__item {
+    color: var(--ink-on-dark);
+  }
+
+  .service-pill-overlay__num {
+    font-size: 0.68rem;
+    color: var(--accent-bright);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* Settled / click / release snap: both position & width glide smoothly */
+    .service-pill-thumb.is-ready {
+      transition:
+        transform 320ms var(--ease-calm),
+        width 320ms var(--ease-calm);
+    }
+
+    .service-pill-thumb.is-ready .service-pill-overlay {
+      transition: transform 320ms var(--ease-calm);
+    }
+
+    /* While dragging: instant 0ms horizontal scrubbing + smooth 220ms squeeze to 95% mean width */
+    .service-pill-thumb.is-dragging {
+      transition: width 220ms var(--ease-calm);
+    }
+
+    .service-pill-thumb.is-dragging .service-pill-overlay {
+      transition: none;
+    }
+  }
+
+  /* Single-Cell Grid Stack: Guarantees 0px Height Shift Across All 4 Services */
+  .service-highlight-stack {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .service-highlight-panel {
+    grid-area: 1 / 1;
+    min-width: 0;
+  }
+
+  .service-highlight-panel.is-inactive {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .service-highlight-panel.is-active {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .service-highlight-panel {
+      transition: opacity 240ms var(--ease-calm), visibility 240ms var(--ease-calm);
+    }
+  }
+
+  /* SpotlightCard layout modifier & body slots */
+  .service-highlight-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.05rem;
+    padding: 1.6rem 2.15rem 1.35rem;
+  }
+
+  .service-highlight-card__overview {
+    position: relative;
+    z-index: 2;
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: var(--ink-secondary);
+    max-width: 92ch;
+  }
+
+  .service-highlight-card__pillars {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .service-highlight-pillar {
+    background-color: var(--surface-light);
+    border: 1px solid var(--border-subtle);
+    border-inline-start: 3px solid var(--accent-primary);
+    border-radius: var(--radius-card);
+    padding: 1rem 1.3rem;
+  }
+
+  .service-highlight-pillar__label {
+    display: block;
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--accent-ink-light);
+    margin-block-end: 0.3rem;
+  }
+
+  .service-highlight-pillar__heading {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+    margin: 0 0 0.35rem;
+  }
+
+  .service-highlight-pillar__detail {
+    font-size: 0.86rem;
+    line-height: 1.62;
+    color: var(--ink-secondary);
+  }
+
+  .service-highlight-card__meta {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem 0.85rem;
+    background-color: var(--surface-tint-soft);
+    border-inline-start: 3px solid var(--accent-primary);
+    padding: 0.72rem 1.15rem;
+  }
+
+  .service-highlight-card__meta-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    font-weight: 700;
+    color: var(--accent-ink-light);
+  }
+
+  .service-highlight-card__tags {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .service-highlight-card__tags li {
+    font-size: 0.78rem;
+    color: var(--ink-primary);
+    background-color: var(--surface-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 999px;
+    padding: 0.2rem 0.72rem;
+  }
+
+  .service-highlight-card__jump {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    font-weight: 700;
+    color: var(--ink-primary);
+    padding-block-end: 4px;
+    border-block-end: 2px solid var(--accent-primary);
+    transition: color var(--transition-fast);
+  }
+
+  .service-highlight-card__jump:hover {
+    color: var(--accent-ink-light);
+  }
+
+  .service-highlight-card__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.68rem 1.35rem;
+    background-color: var(--surface-dark);
+    color: var(--ink-on-dark);
+    border: 1px solid var(--surface-dark);
+    border-radius: 4px;
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    font-weight: 700;
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+  }
+
+  .service-highlight-card__cta:hover {
+    background-color: var(--surface-dark-elevated);
+    color: var(--accent-bright);
+  }
+
   /* ---------- Alternating Editorial Chapters ---------- */
   .service-chapter {
     padding: 6.5rem 3rem;
@@ -103,17 +382,8 @@
     background-color: var(--surface-light);
   }
 
-  .service-chapter--tint {
-    background-color: var(--surface-tint);
-  }
-
   .service-chapter--tint-soft {
     background-color: var(--surface-tint-soft);
-  }
-
-  .service-chapter--dark {
-    background-color: var(--surface-dark);
-    color: var(--ink-on-dark);
   }
 
   .service-chapter__inner {
@@ -139,20 +409,12 @@
     margin-block-end: 0.75rem;
   }
 
-  .service-chapter--dark .service-chapter__num {
-    color: color-mix(in oklab, var(--accent-primary) 42%, transparent);
-  }
-
   .service-chapter__eyebrow {
     font-size: 0.68rem;
     letter-spacing: 0.2em;
     font-weight: 700;
     color: var(--accent-ink-light);
     margin-block-end: 0.85rem;
-  }
-
-  .service-chapter--dark .service-chapter__eyebrow {
-    color: var(--accent-primary);
   }
 
   .service-chapter__title {
@@ -163,19 +425,11 @@
     margin-block-end: 1rem;
   }
 
-  .service-chapter--dark .service-chapter__title {
-    color: var(--ink-on-dark);
-  }
-
   .service-chapter__tagline {
     font-size: 0.95rem;
     font-style: italic;
     color: var(--ink-secondary);
     line-height: 1.65;
-  }
-
-  .service-chapter--dark .service-chapter__tagline {
-    color: var(--ink-on-dark-muted);
   }
 
   .service-divider {
@@ -193,10 +447,6 @@
     font-weight: 700;
     color: var(--ink-muted);
     margin-block-end: 0.65rem;
-  }
-
-  .service-chapter--dark .service-chapter__best-label {
-    color: var(--ink-on-dark-subtle);
   }
 
   .service-chapter__best ul {
@@ -222,14 +472,6 @@
     font-size: 0.68rem;
   }
 
-  .service-chapter--dark .service-chapter__best li {
-    color: var(--ink-on-dark-muted);
-  }
-
-  .service-chapter--dark .service-chapter__best li::before {
-    color: var(--accent-primary);
-  }
-
   .service-chapter__actions {
     display: flex;
     flex-direction: column;
@@ -253,14 +495,6 @@
     color: var(--accent-ink-light);
   }
 
-  .service-chapter--dark .service-chapter__cta {
-    color: var(--ink-on-dark);
-  }
-
-  .service-chapter--dark .service-chapter__cta:hover {
-    color: var(--accent-bright);
-  }
-
   .service-chapter__pricing {
     display: inline-flex;
     align-items: center;
@@ -268,19 +502,14 @@
     letter-spacing: 0.16em;
     font-weight: 700;
     color: var(--ink-muted);
-    transition: color var(--transition-fast);
+    padding-block-end: 3px;
+    border-block-end: 1px solid var(--border-accent);
+    transition: color var(--transition-fast), border-color var(--transition-fast);
   }
 
   .service-chapter__pricing:hover {
     color: var(--accent-ink-light);
-  }
-
-  .service-chapter--dark .service-chapter__pricing {
-    color: var(--ink-on-dark-muted);
-  }
-
-  .service-chapter--dark .service-chapter__pricing:hover {
-    color: var(--accent-bright);
+    border-block-end-color: var(--accent-primary);
   }
 
   /* ---------- Right Unfolding Content Blocks ---------- */
@@ -295,21 +524,12 @@
     min-width: 0;
   }
 
-  .rashi-explorer {
-    min-width: 0;
-    max-width: 100%;
-  }
-
   .service-block__heading {
     font-size: 1.35rem;
     font-weight: 400;
     font-style: italic;
     color: var(--ink-primary);
     margin-block-end: 1rem;
-  }
-
-  .service-chapter--dark .service-block__heading {
-    color: var(--accent-bright);
   }
 
   .service-block p {
@@ -320,10 +540,6 @@
 
   .service-block p + p {
     margin-block-start: 1rem;
-  }
-
-  .service-chapter--dark .service-block p {
-    color: var(--ink-on-dark-muted);
   }
 
   .service-block__intro {
@@ -337,9 +553,14 @@
   }
 
   .inline-accent-link {
-    color: var(--accent-bright);
+    color: var(--accent-ink-light);
     border-block-end: 1px solid var(--accent-primary);
     padding-block-end: 2px;
+    transition: color var(--transition-fast);
+  }
+
+  .inline-accent-link:hover {
+    color: var(--ink-primary);
   }
 
   /* ---------- Chaldean / Pythagorean Vibration Grid ---------- */
@@ -347,6 +568,10 @@
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 0.85rem;
+  }
+
+  .vibration-grid--three {
+    grid-template-columns: repeat(3, 1fr);
   }
 
   .vibration-cell {
@@ -371,24 +596,7 @@
     color: var(--ink-primary);
   }
 
-  .vibration-grid--dark {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .vibration-grid--dark .vibration-cell {
-    background-color: var(--surface-dark-elevated);
-    border-color: var(--border-on-dark);
-  }
-
-  .vibration-grid--dark .vibration-cell__num {
-    color: var(--accent-bright);
-  }
-
-  .vibration-grid--dark .vibration-cell__letters {
-    color: var(--ink-on-dark);
-  }
-
-  /* ---------- Master Numbers Cards (Dark Band) ---------- */
+  /* ---------- Master Numbers Cards ---------- */
   .master-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -396,8 +604,9 @@
   }
 
   .master-card {
-    background-color: var(--surface-dark-elevated);
-    border: 1px solid var(--border-accent);
+    background-color: var(--surface-card);
+    border: 1px solid var(--border-subtle);
+    border-block-start: 3px solid var(--accent-primary);
     border-radius: var(--radius-card);
     padding: 1.75rem;
   }
@@ -406,7 +615,7 @@
     display: block;
     font-size: 2.2rem;
     font-style: italic;
-    color: var(--accent-bright);
+    color: var(--accent-ink-light);
     line-height: 1;
     margin-block-end: 0.6rem;
   }
@@ -414,14 +623,14 @@
   .master-card h4 {
     font-size: 1.05rem;
     font-weight: 700;
-    color: var(--ink-on-dark);
+    color: var(--ink-primary);
     margin: 0 0 0.65rem;
   }
 
   .master-card p {
     font-size: 0.88rem;
     line-height: 1.75;
-    color: var(--ink-on-dark-muted);
+    color: var(--ink-secondary);
   }
 
   /* ---------- Rahukaal & Ketukaal Table ---------- */
@@ -462,7 +671,7 @@
     color: var(--ink-primary);
   }
 
-  /* ---------- Feature Cards (Graphology / Vaastu) ---------- */
+  /* ---------- Feature Cards (Vaastu) ---------- */
   .feature-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -488,17 +697,6 @@
     font-size: 0.86rem;
     line-height: 1.7;
     color: var(--ink-secondary);
-  }
-
-  .prep-steps {
-    margin: 0;
-    padding-inline-start: 1.4rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.65rem;
-    color: var(--ink-secondary);
-    font-size: 0.92rem;
-    line-height: 1.7;
   }
 
   /* ---------- Paanchbhootas Architectural List ---------- */
@@ -555,167 +753,6 @@
   .element-row__desc p {
     font-size: 0.88rem;
     line-height: 1.7;
-  }
-
-  /* ---------- Interactive 12-Rashi Explorer ---------- */
-  .rashi-explorer__pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.55rem;
-    margin-block-end: 1.5rem;
-  }
-
-  .rashi-pill {
-    background-color: var(--surface-card);
-    border: 1px solid var(--border-subtle);
-    border-radius: 999px;
-    padding: 0.45rem 0.95rem;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: baseline;
-    gap: 0.35rem;
-    transition: background-color var(--transition-fast), border-color var(--transition-fast),
-      color var(--transition-fast);
-  }
-
-  .rashi-pill__name {
-    font-size: 0.82rem;
-    font-weight: 700;
-    color: var(--ink-primary);
-  }
-
-  .rashi-pill__zodiac {
-    font-size: 0.7rem;
-    color: var(--ink-muted);
-  }
-
-  .rashi-pill:hover {
-    border-color: var(--accent-primary);
-  }
-
-  .rashi-pill.is-active {
-    background-color: var(--surface-dark);
-    border-color: var(--accent-primary);
-  }
-
-  .rashi-pill.is-active .rashi-pill__name {
-    color: var(--accent-bright);
-  }
-
-  .rashi-pill.is-active .rashi-pill__zodiac {
-    color: var(--ink-on-dark-muted);
-  }
-
-  @keyframes rashi-panel-in {
-    from {
-      opacity: 0;
-      transform: translateY(8px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  .rashi-card {
-    background-color: var(--surface-card);
-    border: 1px solid var(--border-subtle);
-    border-block-start: 3px solid var(--accent-primary);
-    border-radius: var(--radius-card);
-    padding: 2rem;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .rashi-card {
-      animation: rashi-panel-in 320ms var(--ease-calm) both;
-    }
-  }
-
-  .rashi-card__head {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 1.5rem;
-    margin-block-end: 1.5rem;
-    padding-block-end: 1.25rem;
-    border-block-end: 1px solid var(--border-subtle);
-  }
-
-  .rashi-card__meta {
-    font-size: 0.68rem;
-    letter-spacing: 0.16em;
-    color: var(--accent-ink-light);
-    font-weight: 700;
-    margin-block-end: 0.4rem;
-  }
-
-  .rashi-card__title {
-    font-size: 1.55rem;
-    font-weight: 400;
-    color: var(--ink-primary);
-    margin: 0;
-  }
-
-  .rashi-card__compat {
-    text-align: end;
-  }
-
-  .rashi-card__compat p {
-    font-size: 0.86rem;
-    color: var(--ink-primary);
-    font-weight: 700;
-  }
-
-  .rashi-card__label {
-    display: block;
-    font-size: 0.64rem;
-    letter-spacing: 0.18em;
-    font-weight: 700;
-    color: var(--ink-muted);
-    margin-block-end: 0.55rem;
-  }
-
-  .rashi-card__syllables {
-    margin-block-end: 1.5rem;
-  }
-
-  .syllable-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.45rem;
-  }
-
-  .syllable-chip {
-    background-color: var(--surface-tint-soft);
-    border: 1px solid var(--border-subtle);
-    border-radius: 4px;
-    padding: 0.25rem 0.6rem;
-    font-size: 0.82rem;
-    font-weight: 700;
-    color: var(--ink-primary);
-  }
-
-  .rashi-card__grid {
-    display: grid;
-    grid-template-columns: 1.3fr 1fr;
-    gap: 1.5rem;
-  }
-
-  .rashi-card__list {
-    margin: 0;
-    padding-inline-start: 1.15rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-    font-size: 0.86rem;
-    color: var(--ink-secondary);
-    line-height: 1.65;
-  }
-
-  .rashi-card__careers {
-    font-size: 0.86rem;
-    line-height: 1.75;
-    color: var(--ink-secondary);
   }
 
   /* ---------- Allied Consultations Ledger ---------- */
@@ -865,18 +902,6 @@
   }
 
   @media (max-width: 768px) {
-    .services-hero {
-      padding: calc(6rem + env(safe-area-inset-top)) 1.25rem 2.5rem;
-    }
-
-    .services-hero__heading {
-      font-size: 2.1rem;
-    }
-
-    .services-hero__sub {
-      margin-block-end: 2rem;
-    }
-
     /* Native iOS-style horizontal swipe jump strip */
     .services-jump {
       flex-wrap: nowrap;
@@ -884,6 +909,7 @@
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
       gap: 1.25rem;
+      margin-block-start: 1.15rem;
       padding-block: 1.15rem 0.35rem;
     }
 
@@ -896,6 +922,54 @@
       flex-shrink: 0;
       min-height: 44px;
       align-items: center;
+    }
+
+    .services-highlight-stage {
+      padding: 1.5rem 1.25rem 2rem;
+    }
+
+    .service-pill-track {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      scroll-snap-type: inline proximity;
+    }
+
+    .service-pill-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .service-pill-overlay {
+      display: flex;
+      flex-wrap: nowrap;
+    }
+
+    .service-pill-tab,
+    .service-pill-overlay__item {
+      flex: none;
+      scroll-snap-align: start;
+      min-height: 44px;
+      padding: 0.5rem 1rem;
+    }
+
+    .service-highlight-card {
+      padding: 1.35rem 1.25rem 1.2rem;
+    }
+
+    .service-highlight-card__pillars {
+      grid-template-columns: 1fr;
+    }
+
+    .service-highlight-card .spotlight-card__footer {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .service-highlight-card__cta {
+      width: 100%;
+      min-height: 44px;
     }
 
     .service-chapter,
@@ -912,13 +986,12 @@
     }
 
     .vibration-grid,
-    .vibration-grid--dark {
+    .vibration-grid--three {
       grid-template-columns: repeat(2, 1fr);
     }
 
     .master-grid,
-    .feature-grid,
-    .rashi-card__grid {
+    .feature-grid {
       grid-template-columns: 1fr;
     }
 
@@ -939,41 +1012,6 @@
       grid-column: 1 / -1;
     }
 
-    /* Horizontal swipeable 12-Rashi selector on mobile */
-    .rashi-explorer__pills {
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-      scroll-snap-type: x proximity;
-      padding-block-end: 0.35rem;
-      margin-block-end: 1.15rem;
-    }
-
-    .rashi-explorer__pills::-webkit-scrollbar {
-      display: none;
-    }
-
-    .rashi-pill {
-      flex-shrink: 0;
-      scroll-snap-align: start;
-      min-height: 44px;
-      align-items: center;
-    }
-
-    .rashi-card {
-      padding: 1.35rem 1.15rem;
-    }
-
-    .rashi-card__head {
-      flex-direction: column;
-      gap: 0.85rem;
-    }
-
-    .rashi-card__compat {
-      text-align: start;
-    }
-
     .allied-section__cta {
       flex-direction: column;
       align-items: stretch;
@@ -986,13 +1024,17 @@
   }
 
   @media (forced-colors: active) {
+    .service-pill-track,
+    .service-highlight-pillar,
     .vibration-cell,
     .master-card,
     .feature-card,
-    .rashi-pill,
-    .rashi-card,
     .timing-table-wrap {
       border: 1px solid CanvasText;
+    }
+
+    .service-pill-thumb {
+      border: 2px solid Highlight;
     }
   }
 }

@@ -7,7 +7,7 @@ export function ReadingsSection() {
   return (
     <section className="readings" id="readings">
       <div className="readings__inner">
-        <div className="readings__header home-reveal">
+        <div className="readings__header scroll-reveal">
           <h2 className="readings__heading">
             Readings for every
             <br />
@@ -19,13 +19,13 @@ export function ReadingsSection() {
           </p>
         </div>
 
-        <div className="readings__cards--five">
+        <div className="readings__cards">
           {HOME_SERVICES.map((service, index) => (
             <Link
               key={service.slug}
               to={`${ROUTES.services}#${service.slug}`}
               viewTransition
-              className={`service-card home-reveal${service.featured ? ' service-card--featured' : ''}`}
+              className="service-card scroll-reveal"
               style={{ '--reveal-delay': `${70 + index * 65}ms` } as CSSProperties}
             >
               <div className="service-card__top">
@@ -47,8 +47,8 @@ export function ReadingsSection() {
           ))}
         </div>
 
-        <div className="readings__footer home-reveal" style={{ '--reveal-delay': '260ms' } as CSSProperties}>
-          <Link to={ROUTES.pricing} viewTransition className="link-arrow">
+        <div className="readings__footer scroll-reveal" style={{ '--reveal-delay': '260ms' } as CSSProperties}>
+          <Link to={ROUTES.pricing} viewTransition className="link-arrow link-arrow--underline">
             VIEW CONSULTATION FEES &nbsp;<span aria-hidden="true">&rarr;</span>
           </Link>
           <Link to={ROUTES.services} viewTransition className="link-arrow link-arrow--underline">

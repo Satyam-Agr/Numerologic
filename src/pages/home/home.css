@@ -164,7 +164,7 @@
     margin-block-end: 0.75rem;
   }
 
-  /* ---------- Readings / 5-Service Showcase ---------- */
+  /* ---------- Readings / 4-Discipline Showcase ---------- */
   .readings {
     background-color: var(--surface-tint);
     min-height: 100svh;
@@ -202,31 +202,24 @@
     max-width: 420px;
   }
 
-  /* Balanced 2 + 3 Bento Grid on 6-column track (Fits cleanly in 1 viewport) */
-  .readings__cards--five {
+  /* Balanced 2 x 2 Grid (Fits cleanly in 1 viewport) */
+  .readings__cards {
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: clamp(0.85rem, 1.5vh, 1.25rem);
   }
 
   .service-card {
-    grid-column: span 2;
     background-color: var(--surface-card);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-card);
-    padding: clamp(1rem, 1.75vh, 1.45rem) clamp(1.2rem, 1.8vw, 1.6rem);
+    padding: clamp(1.05rem, 1.9vh, 1.55rem) clamp(1.35rem, 2.1vw, 1.95rem);
     display: flex;
-    flex-direction: column;
-    transition: border-color var(--transition-fast), box-shadow var(--transition-fast),
-      transform var(--transition-fast);
-  }
-
-  .service-card--featured {
-    grid-column: span 3;
     flex-direction: row;
     align-items: center;
     gap: clamp(1.25rem, 2vw, 1.75rem);
-    padding: clamp(1.05rem, 1.9vh, 1.55rem) clamp(1.35rem, 2.1vw, 1.95rem);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast),
+      transform var(--transition-fast);
   }
 
   .service-card:hover {
@@ -237,52 +230,31 @@
 
   .service-card__top {
     display: flex;
-    flex-direction: row-reverse;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    margin-block-end: clamp(0.6rem, 1.1vh, 0.9rem);
-  }
-
-  .service-card--featured .service-card__top {
     flex-direction: column;
-    width: auto;
     flex-shrink: 0;
     align-items: center;
-    margin-block-end: 0;
   }
 
   .service-card__num-label {
     font-size: 0.68rem;
     letter-spacing: 0.14em;
     display: block;
-    margin-block-end: 0;
+    margin-block-end: 0.55rem;
     color: var(--accent-ink-light);
     font-weight: 700;
   }
 
-  .service-card--featured .service-card__num-label {
-    margin-block-end: 0.55rem;
-  }
-
   .service-card__circle {
-    width: clamp(46px, 5.8vh, 56px);
-    height: clamp(46px, 5.8vh, 56px);
+    width: clamp(64px, 8vh, 84px);
+    height: clamp(64px, 8vh, 84px);
     border-radius: 50%;
     border: 1px solid var(--border-accent);
+    background-color: var(--surface-tint-soft);
     display: flex;
     justify-content: center;
     align-items: center;
-    margin: 0;
     position: relative;
     transition: border-color var(--transition-fast);
-  }
-
-  .service-card--featured .service-card__circle {
-    width: clamp(64px, 8vh, 84px);
-    height: clamp(64px, 8vh, 84px);
-    margin: 0;
-    background-color: var(--surface-tint-soft);
   }
 
   .service-card:hover .service-card__circle {
@@ -301,13 +273,9 @@
   }
 
   .service-card__digit {
-    font-size: clamp(1.25rem, 2vh, 1.65rem);
+    font-size: clamp(1.55rem, 2.4vh, 1.95rem);
     font-weight: 400;
     color: var(--ink-primary);
-  }
-
-  .service-card--featured .service-card__digit {
-    font-size: clamp(1.55rem, 2.4vh, 1.95rem);
   }
 
   .service-card__body {
@@ -625,11 +593,14 @@
     font-weight: 700;
     color: var(--accent-ink-light);
     white-space: nowrap;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--accent-primary);
   }
 
   .form-field__pricing-link:hover {
     color: var(--ink-primary);
-    text-decoration: underline;
+    text-decoration-color: var(--ink-primary);
   }
 
   .form-field label {
@@ -716,34 +687,18 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .readings__cards--five {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    .service-card,
-    .service-card--featured {
-      grid-column: span 1;
+    .service-card {
       flex-direction: column;
       align-items: flex-start;
       padding: 2rem;
     }
 
-    .service-card--featured .service-card__top {
+    .service-card__top {
       align-items: flex-start;
     }
 
-    .service-card--featured .service-card__circle {
+    .service-card__circle {
       margin: 0 auto 1.5rem;
-    }
-
-    .service-card:last-child {
-      grid-column: span 2;
-      flex-direction: row;
-      align-items: center;
-    }
-
-    .service-card:last-child .service-card__circle {
-      margin: 0;
     }
   }
 
@@ -793,7 +748,7 @@
       margin-block-end: 2.25rem;
     }
 
-    .readings__cards--five,
+    .readings__cards,
     .home-testimonials__grid,
     .form-row {
       grid-template-columns: 1fr;
@@ -803,32 +758,25 @@
       padding: 1.5rem 1.35rem;
     }
 
-    .service-card,
-    .service-card--featured,
-    .service-card:last-child {
-      grid-column: span 1;
+    .service-card {
       flex-direction: column;
       align-items: flex-start;
       padding: 1.5rem 1.35rem;
       gap: 1.15rem;
     }
 
-    .service-card__top,
-    .service-card--featured .service-card__top {
+    .service-card__top {
       flex-direction: row-reverse;
       align-items: center;
       justify-content: space-between;
       width: 100%;
     }
 
-    .service-card__num-label,
-    .service-card--featured .service-card__num-label {
+    .service-card__num-label {
       margin-block-end: 0;
     }
 
-    .service-card__circle,
-    .service-card--featured .service-card__circle,
-    .service-card:last-child .service-card__circle {
+    .service-card__circle {
       width: 64px;
       height: 64px;
       margin: 0;

@@ -11,7 +11,9 @@ export function ScrollProgress() {
     if (prefersNoMotion) return;
 
     const supportsNative =
-      typeof CSS !== 'undefined' && CSS.supports('animation-timeline', 'scroll()');
+      typeof CSS !== 'undefined' &&
+      typeof CSS.supports === 'function' &&
+      CSS.supports('animation-timeline', 'scroll()');
     if (supportsNative) return;
 
     let rafId = 0;

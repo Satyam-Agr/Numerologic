@@ -148,8 +148,8 @@ export function BookingSection() {
   return (
     <section className="booking" id="booking">
       <div className="booking__inner">
-        <div className="booking__intro home-reveal">
-          <p className="booking__label">BOOK A READING</p>
+        <div className="booking__intro scroll-reveal">
+          <p className="booking__label">BOOK A CONSULTATION</p>
           <h2 className="booking__heading">
             Choose your <em>moment.</em>
           </h2>
@@ -163,7 +163,7 @@ export function BookingSection() {
               viewTransition
               className="link-arrow link-arrow--underline"
             >
-              VIEW CONSULTATION FEES &amp; PAYMENT DETAILS &nbsp;
+              VIEW CONSULTATION FEES &nbsp;
               <span aria-hidden="true">&rarr;</span>
             </Link>
           </div>
@@ -171,7 +171,7 @@ export function BookingSection() {
 
         <form
           ref={formRef}
-          className="booking__form home-reveal"
+          className="booking__form scroll-reveal"
           style={{ '--reveal-delay': '120ms' } as CSSProperties}
           id="bookingForm"
           onSubmit={handleSubmit}

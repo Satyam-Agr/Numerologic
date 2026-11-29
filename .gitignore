@@ -7,10 +7,13 @@ content/
 __pycache__/
 *.py[cod]
 
-# Node / Build artifacts
+# Node / Build / Test artifacts
 node_modules/
 dist/
 build/
+coverage/
+playwright-report/
+test-results/
 
 # Local environment overrides (e.g., VITE_CMS_API_BASE_URL)
 .env

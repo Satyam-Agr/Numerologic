@@ -9,7 +9,7 @@ interface ServiceChapterProps {
   tagline: string;
   bestFor: readonly string[];
   bookingValue: string;
-  theme: 'light' | 'dark' | 'tint' | 'tint-soft';
+  theme: 'light' | 'tint-soft';
   children: ReactNode;
 }
 
@@ -31,7 +31,7 @@ export function ServiceChapter({
     >
       <div className="service-chapter__inner">
         <aside className="service-chapter__rail">
-          <div className="service-chapter__sticky service-reveal">
+          <div className="service-chapter__sticky scroll-reveal">
             <span className="service-chapter__num" aria-hidden="true">
               {indexLabel}
             </span>

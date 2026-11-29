@@ -1,0 +1,513 @@
+/* ==========================================
+   NUMEROLOGIC — PRICING PAGE (/pricing)
+   Strict 3-Color Palette: Forest Emerald, Warm Ivory, Antique Gold
+   ========================================== */
+
+@layer components {
+  /* ---------- Hero Bar & Currency Toggle ---------- */
+  .pricing-hero__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem 2rem;
+    margin-block-start: 1.9rem;
+    padding-block-start: 1.75rem;
+    border-block-start: 1px solid var(--border-on-dark);
+  }
+
+  /* Click-Only Smooth Sliding Pill */
+  .currency-toggle {
+    position: relative;
+    display: inline-flex;
+    flex-wrap: nowrap;
+    gap: 0.35rem;
+    padding: 0.3rem;
+    background-color: var(--surface-dark-elevated);
+    border: 1px solid var(--border-on-dark);
+    border-radius: 999px;
+    max-width: 100%;
+  }
+
+  .currency-toggle__btn,
+  .currency-toggle__overlay-item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    padding: 0.48rem 1.05rem;
+    min-height: 38px;
+    font-family: var(--font-serif);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .currency-toggle__btn {
+    position: relative;
+    z-index: 1;
+    background: transparent;
+    color: var(--ink-on-dark-muted);
+    cursor: pointer;
+    transition: color var(--transition-fast);
+  }
+
+  .currency-toggle__btn:hover {
+    color: var(--ink-on-dark);
+  }
+
+  /* Fallback active highlight before JS measures the sliding thumb */
+  .currency-toggle:not(.is-ready) .currency-toggle__btn.is-active {
+    background-color: var(--accent-primary);
+    color: var(--surface-dark);
+  }
+
+  .currency-toggle__thumb {
+    position: absolute;
+    inset-block: 0.3rem;
+    inset-inline-start: 0;
+    z-index: 2;
+    border-radius: 999px;
+    background-color: var(--accent-primary);
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0;
+    will-change: transform, width;
+  }
+
+  .currency-toggle__thumb.is-ready {
+    opacity: 1;
+  }
+
+  .currency-toggle__overlay {
+    position: absolute;
+    inset-block: -0.3rem;
+    inset-inline-start: 0;
+    display: inline-flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.3rem;
+    will-change: transform;
+  }
+
+  .currency-toggle__overlay-item {
+    color: var(--surface-dark);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .currency-toggle__thumb.is-ready {
+      transition:
+        transform 320ms var(--ease-calm),
+        width 320ms var(--ease-calm);
+    }
+
+    .currency-toggle__thumb.is-ready .currency-toggle__overlay {
+      transition: transform 320ms var(--ease-calm);
+    }
+  }
+
+  .pricing-hero__anchors {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.74rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-on-dark-subtle);
+  }
+
+  .pricing-hero__jump {
+    color: var(--ink-on-dark-muted);
+    padding-block-end: 3px;
+    border-block-end: 1px solid var(--border-on-dark);
+    transition: color var(--transition-fast), border-color var(--transition-fast);
+  }
+
+  .pricing-hero__jump:hover {
+    color: var(--accent-bright);
+    border-block-end-color: var(--accent-primary);
+  }
+
+  /* ---------- Shared Section Headers ---------- */
+  .pricing-section__label {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    font-weight: 700;
+    color: var(--accent-ink-light);
+    margin-block-end: 0.85rem;
+  }
+
+  .pricing-section__heading {
+    font-size: clamp(2.1rem, 4vw, 3.2rem);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--ink-primary);
+  }
+
+  /* ---------- Consultation Schedule Intro Band ---------- */
+  .pricing-intro-band {
+    background-color: var(--surface-tint);
+    border-block-end: 1px solid var(--border-subtle);
+    padding: 3.5rem 3rem;
+    scroll-margin-top: 5rem;
+  }
+
+  .pricing-intro-band__inner {
+    max-width: var(--max-width);
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 3.5rem;
+    align-items: end;
+  }
+
+  .pricing-intro-band__rule {
+    display: block;
+    width: 44px;
+    height: 2px;
+    background-color: var(--accent-primary);
+    margin-block-end: 1.1rem;
+  }
+
+  /* ---------- Consultation Fee Schedule ---------- */
+  .pricing-catalog {
+    background-color: var(--surface-light);
+    padding: 4.75rem 3rem 6rem;
+  }
+
+  .pricing-catalog__inner {
+    max-width: var(--max-width);
+    margin-inline: auto;
+  }
+
+  .pricing-catalog__note {
+    font-size: 0.94rem;
+    line-height: 1.8;
+    color: var(--ink-secondary);
+    max-width: 460px;
+  }
+
+  .pricing-skeleton-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .pricing-skeleton-card {
+    height: 260px;
+    border-radius: var(--radius-card);
+    border: 1px solid var(--border-subtle);
+    background-color: var(--surface-tint-soft);
+  }
+
+  .pricing-empty {
+    background-color: var(--surface-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    padding: 3rem 2rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    color: var(--ink-secondary);
+  }
+
+  .pricing-categories {
+    display: flex;
+    flex-direction: column;
+    gap: 4.5rem;
+  }
+
+  .pricing-category__header {
+    display: flex;
+    align-items: baseline;
+    gap: 1.25rem;
+    padding-block-end: 1.25rem;
+    margin-block-end: 2rem;
+    border-block-end: 1px solid var(--border-subtle);
+  }
+
+  .pricing-category__num {
+    font-size: 2rem;
+    font-style: italic;
+    color: color-mix(in oklab, var(--accent-ink-light) 55%, transparent);
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .pricing-category__title {
+    font-size: clamp(1.45rem, 2.6vw, 2rem);
+    font-weight: 400;
+    color: var(--ink-primary);
+    margin-block-end: 0.3rem;
+  }
+
+  .pricing-category__sub {
+    font-size: 0.9rem;
+    color: var(--ink-secondary);
+  }
+
+  /* ---------- Pricing Cards (Container-Query Aware) ---------- */
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .pricing-card {
+    container-type: inline-size;
+    background-color: var(--surface-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    padding: 2rem;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 1.5rem;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast),
+      transform var(--transition-fast);
+  }
+
+  .pricing-card--featured {
+    border-block-start: 3px solid var(--accent-primary);
+  }
+
+  .pricing-card:hover {
+    border-color: var(--accent-primary);
+    box-shadow: var(--shadow-elevated);
+    transform: translateY(-3px);
+  }
+
+  .pricing-card__code {
+    display: block;
+    font-size: 0.64rem;
+    letter-spacing: 0.18em;
+    font-weight: 700;
+    color: var(--accent-ink-light);
+    margin-block-end: 0.45rem;
+  }
+
+  .pricing-card__title {
+    font-size: 1.35rem;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--ink-primary);
+    line-height: 1.25;
+    margin: 0;
+  }
+
+  .pricing-card__content {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .pricing-card__price-group {
+    padding-block: 0.95rem;
+    border-block: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .pricing-card__price-primary {
+    font-size: clamp(1.5rem, 2.5vw, 1.9rem);
+    font-weight: 700;
+    color: var(--ink-primary);
+    line-height: 1.15;
+  }
+
+  .pricing-card__price-secondary {
+    font-size: 0.82rem;
+    color: var(--accent-ink-light);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  .pricing-card__desc {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: var(--ink-secondary);
+  }
+
+  .pricing-card__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem 1.25rem;
+    padding-block-start: 0.5rem;
+  }
+
+  .pricing-card__cta {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    font-weight: 700;
+    color: var(--ink-primary);
+    padding-block-end: 4px;
+    border-block-end: 2px solid var(--accent-primary);
+  }
+
+  .pricing-card__cta:hover {
+    color: var(--accent-ink-light);
+  }
+
+  .pricing-card__discipline {
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    font-style: italic;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--border-accent);
+    transition: color var(--transition-fast), text-decoration-color var(--transition-fast);
+  }
+
+  .pricing-card__discipline:hover {
+    color: var(--ink-primary);
+    text-decoration-color: var(--accent-primary);
+  }
+
+  @container (width < 290px) {
+    .pricing-card__footer {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  /* ---------- Mother & Child NGO Pledge Band ---------- */
+  .pricing-pledge {
+    background-color: var(--surface-dark);
+    color: var(--ink-on-dark);
+    padding: 6rem 3rem;
+    scroll-margin-top: 5rem;
+  }
+
+  .pricing-pledge__inner {
+    max-width: var(--max-width);
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .pricing-pledge__label {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--accent-primary);
+    margin-block-end: 1.25rem;
+  }
+
+  .pricing-pledge__heading {
+    font-size: clamp(2rem, 3.8vw, 3rem);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--ink-on-dark);
+    margin-block-end: 1.75rem;
+  }
+
+  .pricing-pledge__heading em {
+    color: var(--accent-primary);
+  }
+
+  .pricing-pledge__quote {
+    padding: 1.35rem 1.5rem;
+    background-color: var(--surface-dark-elevated);
+    border-inline-start: 3px solid var(--accent-primary);
+    border-radius: 0 var(--radius-card) var(--radius-card) 0;
+    font-size: 0.88rem;
+    line-height: 1.75;
+    letter-spacing: 0.04em;
+    color: var(--accent-bright);
+  }
+
+  .pricing-pledge__body {
+    padding-block-start: 0.5rem;
+  }
+
+  .pricing-pledge__org {
+    font-size: 0.76rem;
+    letter-spacing: 0.16em;
+    font-weight: 700;
+    color: var(--accent-primary);
+    margin-block-end: 1rem;
+  }
+
+  .pricing-pledge__desc {
+    font-size: 0.94rem;
+    line-height: 1.85;
+    color: var(--ink-on-dark-muted);
+    margin-block-end: 2rem;
+  }
+
+  .pricing-pledge__link {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.76rem;
+    letter-spacing: 0.16em;
+    font-weight: 700;
+    color: var(--ink-on-dark);
+    padding-block-end: 5px;
+    border-block-end: 2px solid var(--accent-primary);
+  }
+
+  .pricing-pledge__link:hover {
+    color: var(--accent-bright);
+  }
+}
+
+@layer utilities {
+  @media (max-width: 1024px) {
+    .pricing-intro-band__inner,
+    .pricing-pledge__inner {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .pricing-grid,
+    .pricing-skeleton-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 768px) {
+    .currency-toggle__btn,
+    .currency-toggle__overlay-item {
+      padding: 0.45rem 0.75rem;
+      font-size: 0.66rem;
+      letter-spacing: 0.1em;
+    }
+
+    .pricing-intro-band {
+      padding: 2.75rem 1.25rem;
+    }
+
+    .pricing-catalog,
+    .pricing-pledge {
+      padding: 3.75rem 1.25rem;
+    }
+
+    .pricing-grid,
+    .pricing-skeleton-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .pricing-card {
+      padding: 1.5rem 1.35rem;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .pricing-card,
+    .currency-toggle__thumb {
+      border: 2px solid Highlight;
+    }
+  }
+}

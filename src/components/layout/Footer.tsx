@@ -1,17 +1,13 @@
 import { useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { useModal } from '@/context/ModalContext';
+import { BrandMark } from '@/components/ui/BrandMark';
 import { ROUTES } from '@/router/routes';
 import type { FormStatus } from '@/types';
+import { scrollElementIntoView, scrollToTop } from '@/utils/dom';
 import { isValidEmail, submitRecord } from '@/utils/storage';
 
-function getScrollBehavior(): ScrollBehavior {
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
-}
-
 export function Footer() {
-  const { openModal } = useModal();
   const { pathname } = useLocation();
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState<FormStatus>({ message: '', kind: '' });
@@ -25,11 +21,11 @@ export function Footer() {
     pathname === ROUTES.services || pathname.startsWith(`${ROUTES.services}/`);
   const isTestimonials = pathname === ROUTES.testimonials;
   const isPricing = pathname === ROUTES.pricing;
+  const isPrivacy = pathname === ROUTES.privacy;
+  const isTerms = pathname === ROUTES.terms;
 
   const scrollTopIfCurrent = (isCurrent: boolean) => {
-    if (isCurrent) {
-      window.scrollTo({ top: 0, behavior: getScrollBehavior() });
-    }
+    if (isCurrent) scrollToTop();
   };
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
@@ -62,19 +58,7 @@ export function Footer() {
       <div className="footer__inner">
         <div className="footer__top">
           <div className="footer__brand">
-            <div className="logo-badge-small">
-              <img
-                className="logo-image-small"
-                src="/numerologic-logo.jpeg"
-                alt="Numerologic by Abhhey Kripallani"
-                width={40}
-                height={40}
-              />
-            </div>
-            <div className="navbar__logo-text">
-              <span className="navbar__brand">NUMEROLOGIC</span>
-              <span className="navbar__sub">BY ABHHEY KRIPALLANI</span>
-            </div>
+            <BrandMark />
           </div>
 
           <div className="footer__col">
@@ -93,7 +77,7 @@ export function Footer() {
               className="footer__link"
               onClick={() => scrollTopIfCurrent(isNumbers)}
             >
-              Numbers 1–9
+              Numbers
             </Link>
             <Link
               to={ROUTES.services}
@@ -124,13 +108,13 @@ export function Footer() {
           <div className="footer__col">
             <h3 className="footer__col-title">CONNECT</h3>
             <a
-              href="mailto:hello@numerologic.com"
+              href="mailto:numerologic@gmail.com"
               className="footer__link footer__link--accent"
             >
-              Email
+              Email: numerologic@gmail.com
             </a>
             <a
-              href="https://www.instagram.com/"
+              href="https://www.instagram.com/numerologic.in"
               target="_blank"
               rel="noopener noreferrer"
               className="footer__link footer__link--accent"
@@ -142,15 +126,10 @@ export function Footer() {
               viewTransition={!isHome}
               className="footer__link footer__link--accent"
               onClick={() => {
-                if (isHome) {
-                  document.getElementById('booking')?.scrollIntoView({
-                    behavior: getScrollBehavior(),
-                    block: 'start',
-                  });
-                }
+                if (isHome) scrollElementIntoView('booking');
               }}
             >
-              Book a Reading
+              Book a Consultation
             </Link>
           </div>
 
@@ -191,21 +170,23 @@ export function Footer() {
         <div className="footer__bottom">
           <span>&copy; {currentYear} NUMEROLOGIC BY ABHHEY KRIPALLANI</span>
           <div className="footer__bottom-links">
-            <button
-              type="button"
+            <Link
+              to={ROUTES.privacy}
+              viewTransition={!isPrivacy}
               className="footer__legal-btn"
-              onClick={() => openModal('privacy')}
+              onClick={() => scrollTopIfCurrent(isPrivacy)}
             >
               PRIVACY
-            </button>
+            </Link>
             <span aria-hidden="true">·</span>
-            <button
-              type="button"
+            <Link
+              to={ROUTES.terms}
+              viewTransition={!isTerms}
               className="footer__legal-btn"
-              onClick={() => openModal('terms')}
+              onClick={() => scrollTopIfCurrent(isTerms)}
             >
               TERMS
-            </button>
+            </Link>
           </div>
         </div>
       </div>

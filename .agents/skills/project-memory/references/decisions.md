@@ -68,3 +68,37 @@
    - Upgraded the scrolled sticky navbar to translucent frosted glass (`52%` Forest Emerald tint + `backdrop-filter: blur(10px) saturate(160%)` + subtle text-shadow) and switched its Home activation trigger to `window.scrollY > 24` so Hero text never collides with a transparent navbar on initial scroll.
    - Unified compositor-only (`opacity` + `translateY`) scroll-appear animations across all pages via `RootLayout.tsx` + `src/styles/global.css`, removing duplicated per-page reveal CSS blocks.
    - Updated `README.md`, `.gitignore` (added `.env*` ignores), and project memory references ahead of the repository's initial Git commit.
+
+## 2026-11-29 — Added Dedicated Privacy Policy (`/privacy`) & Terms of Service (`/terms`) Pages
+
+### Decisions Made
+1. **Newly Authored Legal Pages (Not Present in Legacy Archive):**
+   - Verified `content/raw/` contained no Privacy Policy or Terms of Service pages. Authored full, tailored drafts for NUMEROLOGIC aligned with Indian data-protection principles (DPDP Act, 2023) and Kolkata, West Bengal jurisdiction, while strictly referencing verified business facts (founder identity, Kolkata Head Office, official emails, `"With Prior Appointment Only"`, and the Mother & Child NGO pledge).
+   - Stored canonical JSON at `content/site/privacy/page.json` and `content/site/terms/page.json` (`dataPolicy: "new-legal-draft"`, `pendingClientReview: true`, `sourceFiles: []`) and registered both in `content/site/sitemap.json`.
+2. **Frontend Implementation & Footer Navigation:**
+   - Added `ROUTES.privacy` (`/privacy`) and `ROUTES.terms` (`/terms`) in `src/router/routes.ts` and `src/App.tsx`.
+   - Built `src/data/legalData.ts`, `src/pages/LegalPage.tsx`, and `src/styles/legal.css` using the 3-color design system with a dark emerald hero, Privacy ↔ Terms switcher, draft review notice banner, sticky Table of Contents, numbered anchor sections, and Head Office contact card.
+   - Upgraded `Footer.tsx` `PRIVACY` and `TERMS` controls from modal buttons to direct `<Link>` routes and added `/privacy` and `/terms` to `public/sitemap.xml`.
+3. **Documentation & Memory Maintenance:**
+   - Created `docs/legal-pages.md` with full coverage summary and a pre-launch client legal review checklist; updated `README.md` and `.agents/skills/project-memory/references/`.
+4. **Retired Graphology from Active Business Roster (Per User Instruction):**
+   - Removed Graphology / Handwriting Analysis from `ServicesPage` (now 4 core chapters `01–04` + `05` Allied with 12 consultations), Home `ReadingsSection` (balanced 2×2 four-service grid), `BookingSection` dropdown, `PricingPage` (removed `Signature Analysis` and renamed category 2 to `Vaastu Consultations`), `TestimonialsPage` demo seed (`sample-graphology-signature`), `LegalPage` (`/privacy` & `/terms`), `index.html`, `public/sitemap.xml`, `public/site.webmanifest`, and canonical `content/site/` JSON files (deleted `content/site/services/graphology/`). Legacy archive files under `content/raw/` remain untouched.
+
+## 2026-11-30 — Codebase Optimization, Feature-Folder Remodeling & Documentation Rewrite
+
+### Decisions Made
+1. **Dead Code Elimination:**
+   - Removed the completely unused legacy Modal stack (`src/context/ModalContext.tsx`, `src/components/ui/Modal.tsx`, `ModalKey`, `MODAL_CONTENT`, `.modal*` CSS, and `ModalProvider` in `App.tsx`) after Privacy and Terms moved to dedicated routes.
+   - Removed unused frontend bank-transfer DTOs (`BankAccount`, `PaymentBeneficiary`, `paymentInstructions`, `beneficiaries`) from `types/index.ts`, `pricingData.ts`, and `contentClient.ts` while keeping archival accounts untouched in `content/site/pricing/page.json`.
+   - Removed dead CSS classes (`services.css` `.service-chapter--dark*`, `.service-chapter--tint`, `.vibration-grid--dark*`, `.prep-steps`; `home.css` redundant `.service-card` / `.service-card--featured` split).
+2. **Shared Primitives & Hook Deduplication (Zero Visual Change):**
+   - Created `src/components/ui/PageHero.tsx` (`.page-hero`), `PageClosingCta.tsx` (`.page-cta`), `SpotlightCard.tsx` (+ `src/styles/spotlight.css`), `BrandMark.tsx`, `src/hooks/useSlidingPill.ts`, and `src/utils/dom.ts`.
+   - Unified all page reveal classes (`home-reveal`, `service-reveal`, `pricing-reveal`, `testimonial-reveal`) into a single `.scroll-reveal` selector observed once in `RootLayout.tsx`.
+3. **Feature-Folder Remodeling (`src/pages/`):**
+   - Remodeled multi-component pages into self-contained feature folders (`home/`, `numbers/`, `services/`, `pricing/`, `testimonials/`, `legal/`) each with an `index.tsx` entry, co-located subcomponents (split `CurrencyToggle`, `PricingCard`, `StoriesSection`, `ClienteleSection`), and co-located CSS (`rashi-explorer.css` split out from `services.css`), keeping single-file utility pages flat (`PlaceholderPage.tsx`, `NotFoundPage.tsx`).
+   - Reduced production bundle from `97.85 kB` CSS / `406.04 kB` JS to `87.13 kB` CSS (`-10.72 kB`, `-11.0%`) and `399.22 kB` JS (`-6.82 kB`), verified with 6/6 Playwright visual and functional parity checks across 9 routes and 3 viewports (`1440×900`, `1366×768`, `393×852`).
+4. **Fresh Documentation Suite:**
+   - Replaced stale static-prototype reports (`docs/codebase-audit.md`, `docs/color-palette.md`, `docs/content-refactoring-report.md`, `docs/legal-pages.md`) with clean, up-to-date docs written from scratch: `README.md`, `docs/architecture.md`, `docs/design-system.md`, and `docs/content-and-legal.md`.
+5. **Automated Test Suite (Vitest + Testing Library + Playwright Test):**
+   - Adopted the industry-standard Testing Trophy: TypeScript strict static checks, 3 unit test files (`storage.test.ts`, `dataIntegrity.test.ts`, `contentClient.test.ts`), 8 React Testing Library component/integration files (`NumberBar`, `BookingSection`, `Footer`, `NumbersPage`, `PricingPage`, `TestimonialsPage`, `RashiExplorer`, `LegalPage`), and 2 Playwright E2E specs (`e2e/smoke.spec.ts`, `e2e/journeys.spec.ts`) — 65 passing tests wired to `npm run test:all`.
+   - Caught and fixed a real runtime edge case in `ScrollProgress.tsx` (`typeof CSS.supports === 'function'` guard for non-standard/older DOM environments).

@@ -1,4 +1,25 @@
-export type ModalKey = 'privacy' | 'terms';
+export type LegalDocumentKey = 'privacy' | 'terms';
+
+export interface LegalSection {
+  id: string;
+  heading: string;
+  paragraphs: string[];
+  bullets?: string[];
+}
+
+export interface LegalDocument {
+  key: LegalDocumentKey;
+  route: string;
+  kicker: string;
+  title: string;
+  accentWord: string;
+  summary: string;
+  effectiveDateLabel: string;
+  lastUpdated: string;
+  pendingClientReview: boolean;
+  reviewNotice: string;
+  sections: LegalSection[];
+}
 
 export type NumberValue = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
 
@@ -14,7 +35,6 @@ export interface NumberProfile {
 export type ServiceSlug =
   | 'indian-numerology'
   | 'western-numerology'
-  | 'graphology'
   | 'vaastu-shastra'
   | 'baby-names';
 
@@ -74,21 +94,6 @@ export interface PricingCategory {
   items: PricingItem[];
 }
 
-export interface BankAccount {
-  bank: string;
-  accountType: string;
-  accountNumber: string;
-  swift?: string;
-  branch?: string;
-  branchAddress?: string;
-}
-
-export interface PaymentBeneficiary {
-  id: string;
-  beneficiaryName: string;
-  accounts: BankAccount[];
-}
-
 export interface NgoPledge {
   quote: string;
   organization: string;
@@ -98,8 +103,6 @@ export interface NgoPledge {
 
 export interface PricingCatalogData {
   categories: PricingCategory[];
-  paymentInstructions: string;
-  beneficiaries: PaymentBeneficiary[];
   ngoPledge: NgoPledge;
   pendingClientUpdate?: boolean;
   updatedAt?: string;

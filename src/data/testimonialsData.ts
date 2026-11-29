@@ -91,19 +91,6 @@ export const TESTIMONIALS_SEED_DATA: TestimonialsCatalogData = {
       dateLabel: 'Newborn Naming Consultation',
     },
     {
-      id: 'sample-graphology-signature',
-      authorName: 'Vikram Malhotra',
-      authorRole: 'Managing Partner, Trading Firm',
-      location: 'Dubai, UAE',
-      serviceTag: 'Graphology / Handwriting Analysis',
-      quote:
-        'I had never realized how much quiet hesitation was reflected in my everyday handwriting and signature until my Graphology review. Rather than offering surface-level labels, the analysis highlighted exact patterns in slant, baseline, and signature closure, followed by a three-week Graphotherapy practice sheet. It felt like a disciplined mindfulness exercise in ink—subtle, practical, and surprisingly effective in how decisively I approach boardroom conversations.',
-      featured: false,
-      published: true,
-      displayOrder: 4,
-      dateLabel: 'Signature & Graphotherapy Review',
-    },
-    {
       id: 'sample-business-naming',
       authorName: 'Siddharth Banerjee',
       authorRole: 'Manufacturing Entrepreneur',

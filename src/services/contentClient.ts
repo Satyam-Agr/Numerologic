@@ -48,11 +48,6 @@ export function normalizePricingCatalog(
 
   return {
     categories,
-    paymentInstructions: raw?.paymentInstructions ?? PRICING_SEED_DATA.paymentInstructions,
-    beneficiaries:
-      Array.isArray(raw?.beneficiaries) && raw.beneficiaries.length > 0
-        ? raw.beneficiaries
-        : PRICING_SEED_DATA.beneficiaries,
     ngoPledge: raw?.ngoPledge ?? PRICING_SEED_DATA.ngoPledge,
     pendingClientUpdate:
       source === 'api' ? Boolean(raw?.pendingClientUpdate) : PRICING_SEED_DATA.pendingClientUpdate,

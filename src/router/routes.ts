@@ -11,5 +11,7 @@ export const ROUTES = {
   contact: '/contact',
   blog: '/blog',
   blogPost: '/blog/:slug',
+  privacy: '/privacy',
+  terms: '/terms',
   numbersLegacyAlias: '/blog/good-and-bad-effects-of-numbers',
 } as const;
